@@ -7,6 +7,12 @@ export interface ProjectSummary {
   color_theme: ProjectTheme;
 }
 
+export interface LabelSummary {
+  id: string;
+  name: string;
+  color: ProjectTheme;
+}
+
 export interface TaskItemData {
   id: string;
   title: string;
@@ -20,6 +26,7 @@ export interface TaskItemData {
   project_id: string | null;
   column_id: string | null;
   project: ProjectSummary | null;
+  labels?: LabelSummary[];
 }
 
 export interface User {
@@ -43,6 +50,7 @@ export type PageProps<
 > = T & {
   auth: {
     user: User;
+    projects?: ProjectSummary[];
   };
 };
 

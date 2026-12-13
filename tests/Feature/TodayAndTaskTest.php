@@ -85,6 +85,35 @@ class TodayAndTaskTest extends TestCase
         $this->assertNotSoftDeleted($task);
     }
 
+    public function test_quick_capture_creates_missing_project_and_syncs_labels(): void
+    {
+        $user = User::factory()->create(['onboarding_done' => true]);
+
+        $response = $this->actingAs($user)->post('/tasks', [
+            'title' => 'Buat wireframe beranda',
+            'priority' => 'urgent',
+            'project_name' => 'Portofolio',
+            'labels' => ['desain', 'ui'],
+            'recurrence_rule' => 'FREQ=WEEKLY;BYDAY=MO',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('projects', [
+            'user_id' => $user->id,
+            'name' => 'Portofolio',
+        ]);
+        $this->assertDatabaseHas('labels', [
+            'user_id' => $user->id,
+            'name' => 'desain',
+        ]);
+        $this->assertDatabaseHas('tasks', [
+            'user_id' => $user->id,
+            'title' => 'Buat wireframe beranda',
+            'recurrence_rule' => 'FREQ=WEEKLY;BYDAY=MO',
+        ]);
+    }
+
     public function test_user_cannot_modify_another_users_task(): void
     {
         $owner = User::factory()->create(['onboarding_done' => true]);

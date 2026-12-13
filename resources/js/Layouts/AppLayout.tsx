@@ -10,7 +10,8 @@ import {
   Sparkles,
   Sun,
 } from 'lucide-react';
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { QuickCaptureModal } from '@/Components/tasks/QuickCaptureModal';
 import { Input } from '@/Components/ui/Input';
 import { Modal } from '@/Components/ui/Modal';
 import { PillButton } from '@/Components/ui/PillButton';
@@ -27,6 +28,26 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
   const { auth } = usePage<PageProps>().props;
   const currentUrl = usePage().url;
   const [showConvertModal, setShowConvertModal] = useState(false);
+  const [showQuickCapture, setShowQuickCapture] = useState(false);
+
+  const openQuickCapture = () => {
+    if (onQuickCapture) {
+      onQuickCapture();
+      return;
+    }
+    setShowQuickCapture(true);
+  };
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setShowQuickCapture((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const convertForm = useForm({
     name: '',
@@ -73,7 +94,7 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
 
           <button
             type="button"
-            onClick={onQuickCapture}
+            onClick={openQuickCapture}
             title="Tugas Baru (Ctrl+K)"
             aria-label="Tugas Baru"
             className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-ink text-canvas shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-y-0"
@@ -105,9 +126,9 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
 
             <button
               type="button"
-              onClick={onQuickCapture}
-              title="Cari (Ctrl+K)"
-              aria-label="Cari"
+              onClick={openQuickCapture}
+              title="Cari / Quick Capture (Ctrl+K)"
+              aria-label="Quick Capture"
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-transparent text-ink-muted transition-all hover:bg-canvas-sunken hover:text-ink"
             >
               <Search className="h-5 w-5" />
@@ -255,7 +276,7 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
         </Link>
         <button
           type="button"
-          onClick={onQuickCapture}
+          onClick={openQuickCapture}
           aria-label="Tugas Baru"
           className="-mt-6 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-brand text-ink shadow-hard"
         >
@@ -276,6 +297,10 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
           <Settings className="h-5 w-5" />
         </Link>
       </nav>
+      <QuickCaptureModal
+        open={showQuickCapture}
+        onClose={() => setShowQuickCapture(false)}
+      />
     </div>
   );
 }

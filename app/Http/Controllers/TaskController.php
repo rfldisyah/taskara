@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Priority;
+use App\Enums\ProjectTheme;
 use App\Models\Column;
+use App\Models\Label;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
@@ -26,8 +28,12 @@ class TaskController extends Controller
             'description' => ['nullable', 'string', 'max:5000'],
             'priority' => ['nullable', 'string', Rule::in(['low', 'medium', 'high', 'urgent'])],
             'project_id' => ['nullable', 'uuid'],
+            'project_name' => ['nullable', 'string', 'max:100'],
             'due_date' => ['nullable', 'date_format:Y-m-d'],
             'due_time' => ['nullable', 'date_format:H:i'],
+            'labels' => ['nullable', 'array'],
+            'labels.*' => ['string', 'max:50'],
+            'recurrence_rule' => ['nullable', 'string', 'max:255'],
         ]);
 
         $projectId = null;
@@ -38,6 +44,37 @@ class TaskController extends Controller
                 ->where('id', $validated['project_id'])
                 ->where('user_id', $user->id)
                 ->firstOrFail();
+            $projectId = $project->id;
+            $columnId = Column::query()
+                ->where('project_id', $project->id)
+                ->where('is_done_column', false)
+                ->orderBy('position')
+                ->value('id');
+        } elseif (! empty($validated['project_name'])) {
+            $projectName = trim($validated['project_name']);
+            $project = Project::query()
+                ->where('user_id', $user->id)
+                ->whereRaw('LOWER(name) = ?', [mb_strtolower($projectName)])
+                ->first();
+
+            if (! $project) {
+                $project = Project::create([
+                    'user_id' => $user->id,
+                    'name' => $projectName,
+                    'color_theme' => ProjectTheme::Periwinkle,
+                    'position' => 'a'.$user->projects()->count(),
+                ]);
+
+                foreach ([
+                    ['name' => 'To Do', 'position' => 'a0', 'is_done_column' => false],
+                    ['name' => 'In Progress', 'position' => 'a1', 'is_done_column' => false],
+                    ['name' => 'Review', 'position' => 'a2', 'is_done_column' => false],
+                    ['name' => 'Done', 'position' => 'a3', 'is_done_column' => true],
+                ] as $colData) {
+                    Column::create(['project_id' => $project->id, ...$colData]);
+                }
+            }
+
             $projectId = $project->id;
             $columnId = Column::query()
                 ->where('project_id', $project->id)
@@ -71,7 +108,7 @@ class TaskController extends Controller
             default => Priority::Medium,
         };
 
-        Task::create([
+        $task = Task::create([
             'user_id' => $user->id,
             'project_id' => $projectId,
             'column_id' => $columnId,
@@ -81,7 +118,23 @@ class TaskController extends Controller
             'position' => 'a0',
             'due_at' => $dueAt,
             'due_has_time' => $dueHasTime,
+            'recurrence_rule' => $validated['recurrence_rule'] ?? null,
         ]);
+
+        if (! empty($validated['labels'])) {
+            $labelIds = collect($validated['labels'])
+                ->map(fn (string $name) => mb_strtolower(trim($name)))
+                ->filter()
+                ->unique()
+                ->map(fn (string $name) => Label::firstOrCreate(
+                    ['user_id' => $user->id, 'name' => $name],
+                    ['color' => ProjectTheme::Sky],
+                )->id)
+                ->values()
+                ->all();
+
+            $task->labels()->sync($labelIds);
+        }
 
         $user->update(['last_active_at' => now()]);
 
@@ -223,6 +276,13 @@ class TaskController extends Controller
                 'icon' => $task->project->icon,
                 'color_theme' => $task->project->color_theme->value,
             ] : null,
+            'labels' => $task->relationLoaded('labels')
+                ? $task->labels->map(fn (Label $label) => [
+                    'id' => $label->id,
+                    'name' => $label->name,
+                    'color' => $label->color->value,
+                ])->values()->all()
+                : [],
         ];
     }
 }

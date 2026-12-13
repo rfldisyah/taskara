@@ -107,6 +107,15 @@ export function TaskRow({
                 {task.project.name}
               </span>
             ) : null}
+
+            {task.labels?.map((label) => (
+              <span
+                key={label.id}
+                className="inline-flex items-center rounded-full bg-sky/50 px-2 py-0.5 text-[11px] font-medium text-ink"
+              >
+                @{label.name}
+              </span>
+            ))}
           </div>
         </div>
       </div>
