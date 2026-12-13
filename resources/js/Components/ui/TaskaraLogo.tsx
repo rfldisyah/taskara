@@ -2,31 +2,36 @@ import { cn } from '@/lib/cn';
 
 interface TaskaraLogoProps {
   className?: string;
-  showWordmark?: boolean;
+  compact?: boolean;
 }
 
-export function TaskaraLogo({ className, showWordmark = true }: TaskaraLogoProps) {
+export function TaskaraLogo({ className, compact = false }: TaskaraLogoProps) {
   return (
-    <div className={cn('inline-flex items-center gap-2.5', className)}>
-      <span className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-ink bg-brand shadow-hard-sm">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5 text-ink"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
+    <span
+      className={cn(
+        'inline-flex items-baseline font-logo tracking-normal text-ink select-none',
+        compact ? 'text-[14px]' : 'text-[28px]',
+        className,
+      )}
+    >
+      <span className="font-medium">Task</span>
+      <span className="relative font-bold">
+        <span
           aria-hidden="true"
-        >
-          <path d="M5 13l4 4L19 7" />
-        </svg>
+          className={cn(
+            'absolute inset-x-0 bottom-0.5 -z-0 rounded-full bg-brand',
+            compact ? 'h-1.5' : 'h-2.5',
+          )}
+        />
+        <span className="relative z-10">ara</span>
       </span>
-      {showWordmark ? (
-        <span className="font-display text-xl font-extrabold tracking-tight text-ink">
-          Taskara
-        </span>
-      ) : null}
-    </div>
+      <span
+        aria-hidden="true"
+        className={cn(
+          'ml-0.5 inline-block rounded-full border border-ink bg-butter',
+          compact ? 'h-1.5 w-1.5' : 'h-2 w-2',
+        )}
+      />
+    </span>
   );
 }

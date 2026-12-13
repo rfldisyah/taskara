@@ -43,8 +43,8 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
         className="fixed left-4 top-4 bottom-4 z-30 hidden w-20 flex-col items-center justify-between rounded-3xl border-2 border-ink bg-surface py-5 shadow-hard md:flex"
       >
         <div className="flex flex-col items-center gap-4">
-          <Link href={route('dashboard')} aria-label="Taskara">
-            <TaskaraLogo showWordmark={false} />
+          <Link href={route('dashboard')} aria-label="Taskara" className="px-1">
+            <TaskaraLogo compact />
           </Link>
 
           <button

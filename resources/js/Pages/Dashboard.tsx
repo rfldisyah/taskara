@@ -21,7 +21,7 @@ export default function Dashboard() {
         </header>
 
         <div className="grid gap-4 md:grid-cols-2">
-          <BentoCard surface="mint" elevation="hard">
+          <BentoCard surface="brand" elevation="hard">
             <h2 className="font-display text-lg font-bold text-ink">
               Fondasi Taskara Aktif
             </h2>
@@ -30,7 +30,7 @@ export default function Dashboard() {
             </p>
           </BentoCard>
 
-          <BentoCard surface="default" elevation="hard">
+          <BentoCard surface="butter" elevation="hard">
             <h2 className="font-display text-lg font-bold text-ink">
               Langkah Berikutnya
             </h2>

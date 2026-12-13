@@ -5,6 +5,8 @@ import '@fontsource/inter/600.css';
 import '@fontsource/plus-jakarta-sans/300.css';
 import '@fontsource/plus-jakarta-sans/700.css';
 import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/fredoka/500.css';
+import '@fontsource/fredoka/700.css';
 
 import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
@@ -37,6 +39,6 @@ createInertiaApp({
     root.render(<App {...props} />);
   },
   progress: {
-    color: '#3FBF7F',
+    color: '#6366F1',
   },
 });

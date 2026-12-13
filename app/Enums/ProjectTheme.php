@@ -4,9 +4,9 @@ namespace App\Enums;
 
 enum ProjectTheme: string
 {
-    case Mint = 'mint';
+    case Periwinkle = 'periwinkle';
+    case Butter = 'butter';
+    case Sage = 'sage';
     case Peach = 'peach';
-    case Lavender = 'lavender';
-    case Pink = 'pink';
     case Sky = 'sky';
 }

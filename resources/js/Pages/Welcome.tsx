@@ -36,8 +36,8 @@ export default function Welcome({ auth }: WelcomeProps) {
       </header>
 
       <main className="mx-auto max-w-[1200px] px-4 py-12 md:px-8 md:py-20">
-        <BentoCard surface="mint" elevation="hardLg" padding="lg" className="max-w-3xl">
-          <p className="inline-block rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider">
+        <BentoCard surface="brand" elevation="hardLg" padding="lg" className="max-w-3xl">
+          <p className="inline-block rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-semibold uppercase tracking-wider">
             Gratis Sepenuhnya
           </p>
           <h1 className="mt-5 font-display text-4xl tracking-tight text-ink md:text-6xl">

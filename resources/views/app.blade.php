@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#8FE3B0">
+        <meta name="theme-color" content="#A5B4FC">
 
         <title inertia>{{ config('app.name', 'Taskara') }}</title>
 

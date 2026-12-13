@@ -1,13 +1,13 @@
 # Design System & UI Guidelines: Taskara
 
 **Konsep Desain:** *Warm Tactile Minimalism & Soft Bento UI*
-**Warna Identitas:** **Mint / Matcha Green** (pengganti kuning)
+**Warna Identitas:** **Periwinkle / Soft Indigo** (`#A5B4FC`)
 **Tagline:** *"Taskara: Kerja tertata, hidup lebih ringan."*
-**Versi:** 2.1 (React + TypeScript, Tailwind v4)
+**Versi:** 2.2 (React + TypeScript, Tailwind v4)
 
 Dokumen ini adalah sumber kebenaran visual untuk seluruh frontend Taskara (website dan PWA). Gayanya terinspirasi dari antarmuka bertepi membulat, beroutline gelap tegas, bayangan keras (*hard shadow*), dan palet pastel hangat dengan satu warna identitas yang dominan.
 
-> **Aturan emas:** Taskara **tidak memakai kuning** sebagai warna dominan maupun aksen utama. Identitas visualnya adalah **krem hangat + mint hijau + ink hitam**, dengan peach, lavender, dan pink sebagai pendukung.
+> **Aturan emas:** Identitas visual Taskara adalah **krem hangat (`#F9F8F6`) + periwinkle (`#A5B4FC`) + ink hitam (`#18181B`)**, dengan **butter yellow (`#FDE68A`)** sebagai aksen energi/sorotan non-dominan, serta sage, peach, sky, dan coral sebagai pendukung.
 
 ---
 
@@ -24,18 +24,17 @@ Dokumen ini adalah sumber kebenaran visual untuk seluruh frontend Taskara (websi
 
 ## 2. Palet Warna (Design Tokens)
 
-### 2.1 Warna Identitas: Mint
+### 2.1 Warna Identitas: Periwinkle
 
 | Token | Hex | Penggunaan |
 | :--- | :--- | :--- |
-| `mint-300` (**Brand**) | `#8FE3B0` | Tombol utama, navigasi aktif, blok hero, ring progres |
-| `mint-200` | `#B7F0CD` | Hover/permukaan lembut, kartu sorotan |
-| `mint-100` | `#DDF8E8` | Latar tipis, chip terpilih, status Done (latar) |
-| `mint-500` | `#3FBF7F` | Ikon aktif di atas terang, ring isi, indikator |
-| `mint-700` (**Brand Dark**) | `#1F7A4D` | Teks tautan/aksen di atas terang (kontras ≥ 4,5:1), hover tombol sekunder |
-| `mint-900` | `#0F3D27` | Teks di atas mint gelap, mode gelap |
+| `brand` (**Brand**) | `#A5B4FC` | Tombol utama, navigasi aktif, blok hero, status In Progress |
+| `brand-soft` | `#C7D2FE` | Hover/permukaan lembut, kartu sorotan |
+| `brand-tint` | `#E0E7FF` | Latar tipis, chip terpilih |
+| `brand-strong` | `#6366F1` | Ikon aktif di atas terang, ring isi, indikator |
+| `brand-ink` (**Brand Dark**) | `#3730A3` | Teks tautan/aksen di atas terang (kontras ≥ 4,5:1), hover tombol sekunder |
 
-> Teks di atas `mint-300/200/100` selalu **Ink** (`#18181B`), tidak pernah putih.
+> Teks di atas `brand`/`brand-soft`/`brand-tint` selalu **Ink** (`#18181B`), tidak pernah putih.
 
 ### 2.2 Warna Netral & Permukaan
 
@@ -54,34 +53,36 @@ Dokumen ini adalah sumber kebenaran visual untuk seluruh frontend Taskara (websi
 
 | Nama | Latar | Tepi/Aksen | Peran |
 | :--- | :--- | :--- | :--- |
-| **Peach** (energi hangat) | `#FFD3A8` | `#F59E5B` | Prioritas tinggi, tenggat dekat, kartu metrik hangat |
-| **Coral** (urgen) | `#FFB4A8` | `#F2634F` | Urgent, terlambat, peringatan lembut |
-| **Lavender** (proses/kreatif) | `#DDD6FE` | `#8B7BE8` | Status In Progress, proyek kreatif |
-| **Blush Pink** (tinjauan) | `#FBCFE8` | `#E879A9` | Status Review, kartu kolaborasi |
-| **Sky** (tenang/info) | `#BFE3FF` | `#4BA3E3` | Prioritas rendah, informasi, label |
+| **Butter** (energi/sorotan, non-dominan) | `#FDE68A` | `#EAB308` | Badge Streak, sorotan teks Hero, prioritas Sedang, kartu Bento |
+| **Sage** (selesai) | `#A7F3D0` | `#10B981` | Status Done, tema proyek kalem |
+| **Peach** (hangat) | `#FED7AA` | `#F97316` | Prioritas tinggi, tenggat dekat |
+| **Coral** (urgen) | `#FDA4AF` | `#F43F5E` | Urgent, terlambat, peringatan lembut |
+| **Blush Pink** (tinjauan) | `#FBCFE8` | `#EC4899` | Status Review |
+| **Sky** (tenang/info) | `#BAE6FD` | `#0EA5E9` | Prioritas rendah, informasi, label |
 
 ### 2.4 Pemetaan Semantik
 
 | Konsep | Warna |
 | :--- | :--- |
 | Prioritas **Rendah** | Sky |
-| Prioritas **Sedang** | Lavender |
+| Prioritas **Sedang** | Butter |
 | Prioritas **Tinggi** | Peach |
 | Prioritas **Urgent** | Coral |
 | Status **To Do** | `canvas-sunken` + outline `line` |
-| Status **In Progress** | Lavender |
+| Status **In Progress** | Periwinkle (`brand`) |
 | Status **Review** | Blush Pink |
-| Status **Done** | Mint |
+| Status **Done** | Sage |
 | Terlambat | Coral (teks `#B3261E` untuk kontras) |
-| Fokus/aksi utama | Mint |
+| Fokus/aksi utama | Periwinkle (`brand`) |
+| Streak & sorotan | Butter |
 
 > Prioritas **tidak hanya** dibedakan warna: tambahkan ikon/teks (▽ ▭ △ ‼) agar ramah buta warna.
 
 ### 2.5 Warna Tema Proyek (`color_theme`)
-Setiap proyek memilih satu dari lima: **Mint, Peach, Lavender, Pink, Sky**. Warna ini mewarnai header proyek, indikator di sidebar, ring progres, dan aksen kolom, sehingga tiap proyek terasa punya "dunianya" sendiri.
+Setiap proyek memilih satu dari lima: **Periwinkle (default), Butter, Sage, Peach, Sky**. Warna ini mewarnai header proyek, indikator di sidebar, ring progres, dan aksen kolom, sehingga tiap proyek terasa punya "dunianya" sendiri.
 
 ### 2.6 Aksen Aplikasi (Pilihan Pengguna)
-Saat onboarding/pengaturan, pengguna memilih warna aksen: **Mint (default)**, Peach, Lavender, Pink, Sky. Aksen mengganti `brand` pada tombol utama, navigasi aktif, dan ring.
+Saat onboarding/pengaturan, pengguna memilih warna aksen: **Periwinkle (default)**, Butter, Sage, Peach, Sky. Aksen mengganti `brand` pada tombol utama, navigasi aktif, dan ring.
 
 ### 2.7 CSS Variables
 

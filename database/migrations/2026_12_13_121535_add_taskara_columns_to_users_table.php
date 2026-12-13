@@ -15,7 +15,7 @@ return new class extends Migration
             $table->string('timezone', 64)->default('Asia/Jakarta')->after('avatar_url');
             $table->string('locale', 10)->default('id')->after('timezone');
             $table->unsignedTinyInteger('week_starts_on')->default(1)->after('locale');
-            $table->string('accent_color', 20)->default('mint')->after('week_starts_on');
+            $table->string('accent_color', 20)->default('periwinkle')->after('week_starts_on');
             $table->string('theme', 20)->default('light')->after('accent_color');
             $table->boolean('kara_enabled')->default(true)->after('theme');
             $table->boolean('onboarding_done')->default(false)->after('kara_enabled');

@@ -3,12 +3,12 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Brand (default: mint) */
-  --brand: #8FE3B0;
-  --brand-soft: #B7F0CD;
-  --brand-tint: #DDF8E8;
-  --brand-strong: #3FBF7F;
-  --brand-ink: #1F7A4D;
+  /* Brand (default: periwinkle) */
+  --brand: #A5B4FC;
+  --brand-soft: #C7D2FE;
+  --brand-tint: #E0E7FF;
+  --brand-strong: #6366F1;
+  --brand-ink: #3730A3;
 
   /* Neutral */
   --canvas: #F9F8F6;
@@ -20,16 +20,18 @@
   --line: #E4E2DD;
 
   /* Pastel */
-  --peach: #FFD3A8;
-  --peach-edge: #F59E5B;
-  --coral: #FFB4A8;
-  --coral-edge: #F2634F;
-  --lavender: #DDD6FE;
-  --lavender-edge: #8B7BE8;
-  --pink: #FBCFE8;
-  --pink-edge: #E879A9;
-  --sky: #BFE3FF;
-  --sky-edge: #4BA3E3;
+  --butter: #FDE68A;
+  --butter-edge: #EAB308;
+  --sage: #A7F3D0;
+  --sage-edge: #10B981;
+  --peach: #FED7AA;
+  --peach-edge: #F97316;
+  --coral: #FDA4AF;
+  --coral-edge: #F43F5E;
+  --blush: #FBCFE8;
+  --blush-edge: #EC4899;
+  --sky: #BAE6FD;
+  --sky-edge: #0EA5E9;
 
   /* Shape */
   --radius-card: 24px;
@@ -45,44 +47,44 @@
 }
 
 /* Accent color overrides */
+[data-accent="butter"] {
+  --brand: #FDE68A;
+  --brand-soft: #FEF3C7;
+  --brand-tint: #FFFBEB;
+  --brand-strong: #EAB308;
+  --brand-ink: #854D0E;
+}
+
+[data-accent="sage"] {
+  --brand: #A7F3D0;
+  --brand-soft: #D1FAE5;
+  --brand-tint: #ECFDF5;
+  --brand-strong: #10B981;
+  --brand-ink: #065F46;
+}
+
 [data-accent="peach"] {
-  --brand: #FFD3A8;
-  --brand-soft: #FFE4C9;
-  --brand-tint: #FFF3E6;
-  --brand-strong: #F59E5B;
-  --brand-ink: #9A4D12;
-}
-
-[data-accent="lavender"] {
-  --brand: #DDD6FE;
-  --brand-soft: #EAE6FF;
-  --brand-tint: #F4F2FF;
-  --brand-strong: #8B7BE8;
-  --brand-ink: #4C3BA6;
-}
-
-[data-accent="pink"] {
-  --brand: #FBCFE8;
-  --brand-soft: #FDE2F1;
-  --brand-tint: #FFF0F8;
-  --brand-strong: #E879A9;
-  --brand-ink: #9D245A;
+  --brand: #FED7AA;
+  --brand-soft: #FFEDD5;
+  --brand-tint: #FFF7ED;
+  --brand-strong: #F97316;
+  --brand-ink: #9A3412;
 }
 
 [data-accent="sky"] {
-  --brand: #BFE3FF;
-  --brand-soft: #D9EFFF;
-  --brand-tint: #EFF8FF;
-  --brand-strong: #4BA3E3;
-  --brand-ink: #165B8E;
+  --brand: #BAE6FD;
+  --brand-soft: #E0F2FE;
+  --brand-tint: #F0F9FF;
+  --brand-strong: #0EA5E9;
+  --brand-ink: #075985;
 }
 
 [data-theme="dark"] {
-  --brand: #7ADBA0;
-  --brand-soft: #2E5A44;
-  --brand-tint: #1C3A2B;
-  --brand-strong: #7ADBA0;
-  --brand-ink: #9DEBBB;
+  --brand: #818CF8;
+  --brand-soft: #312E81;
+  --brand-tint: #1E1B4B;
+  --brand-strong: #818CF8;
+  --brand-ink: #C7D2FE;
 
   --canvas: #151513;
   --canvas-sunken: #1D1D1A;
@@ -111,16 +113,18 @@
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
 
-  --color-peach: #FFD3A8;
-  --color-peach-edge: #F59E5B;
-  --color-coral: #FFB4A8;
-  --color-coral-edge: #F2634F;
-  --color-lavender: #DDD6FE;
-  --color-lavender-edge: #8B7BE8;
+  --color-butter: #FDE68A;
+  --color-butter-edge: #EAB308;
+  --color-sage: #A7F3D0;
+  --color-sage-edge: #10B981;
+  --color-peach: #FED7AA;
+  --color-peach-edge: #F97316;
+  --color-coral: #FDA4AF;
+  --color-coral-edge: #F43F5E;
   --color-blush: #FBCFE8;
-  --color-blush-edge: #E879A9;
-  --color-sky: #BFE3FF;
-  --color-sky-edge: #4BA3E3;
+  --color-blush-edge: #EC4899;
+  --color-sky: #BAE6FD;
+  --color-sky-edge: #0EA5E9;
 
   --radius-card: 24px;
   --radius-task: 16px;
@@ -131,4 +135,5 @@
 
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-logo: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
 }

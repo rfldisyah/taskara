@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->string('icon', 32)->nullable();
-            $table->string('color_theme', 20)->default('mint');
+            $table->string('color_theme', 20)->default('periwinkle');
             $table->string('position', 64)->default('a0');
             $table->timestamp('archived_at')->nullable();
             $table->timestamps();
