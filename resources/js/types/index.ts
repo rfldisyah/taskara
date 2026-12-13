@@ -1,4 +1,26 @@
-import type { ProjectTheme, ThemeMode } from '@/lib/tokens';
+import type { Priority, ProjectTheme, ThemeMode } from '@/lib/tokens';
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  icon: string | null;
+  color_theme: ProjectTheme;
+}
+
+export interface TaskItemData {
+  id: string;
+  title: string;
+  description: string | null;
+  priority: Priority;
+  position: string;
+  due_date: string | null;
+  due_time: string | null;
+  due_has_time: boolean;
+  completed_at: string | null;
+  project_id: string | null;
+  column_id: string | null;
+  project: ProjectSummary | null;
+}
 
 export interface User {
   id: number;

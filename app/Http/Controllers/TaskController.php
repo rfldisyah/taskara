@@ -1,0 +1,228 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\Priority;
+use App\Models\Column;
+use App\Models\Project;
+use App\Models\Task;
+use App\Models\User;
+use Carbon\CarbonImmutable;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
+
+class TaskController extends Controller
+{
+    public function store(Request $request): RedirectResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $timezone = $user->timezone ?: 'Asia/Jakarta';
+
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'priority' => ['nullable', 'string', Rule::in(['low', 'medium', 'high', 'urgent'])],
+            'project_id' => ['nullable', 'uuid'],
+            'due_date' => ['nullable', 'date_format:Y-m-d'],
+            'due_time' => ['nullable', 'date_format:H:i'],
+        ]);
+
+        $projectId = null;
+        $columnId = null;
+
+        if (! empty($validated['project_id'])) {
+            $project = Project::query()
+                ->where('id', $validated['project_id'])
+                ->where('user_id', $user->id)
+                ->firstOrFail();
+            $projectId = $project->id;
+            $columnId = Column::query()
+                ->where('project_id', $project->id)
+                ->where('is_done_column', false)
+                ->orderBy('position')
+                ->value('id');
+        }
+
+        $dueAt = null;
+        $dueHasTime = false;
+
+        if (! empty($validated['due_date'])) {
+            if (! empty($validated['due_time'])) {
+                $dueAt = CarbonImmutable::createFromFormat(
+                    'Y-m-d H:i',
+                    $validated['due_date'].' '.$validated['due_time'],
+                    $timezone,
+                )->utc();
+                $dueHasTime = true;
+            } else {
+                $dueAt = CarbonImmutable::createFromFormat('Y-m-d', $validated['due_date'], $timezone)
+                    ->endOfDay()
+                    ->utc();
+            }
+        }
+
+        $priority = match ($validated['priority'] ?? 'medium') {
+            'low' => Priority::Low,
+            'high' => Priority::High,
+            'urgent' => Priority::Urgent,
+            default => Priority::Medium,
+        };
+
+        Task::create([
+            'user_id' => $user->id,
+            'project_id' => $projectId,
+            'column_id' => $columnId,
+            'title' => trim($validated['title']),
+            'description' => $validated['description'] ?? null,
+            'priority' => $priority,
+            'position' => 'a0',
+            'due_at' => $dueAt,
+            'due_has_time' => $dueHasTime,
+        ]);
+
+        $user->update(['last_active_at' => now()]);
+
+        return back();
+    }
+
+    public function update(Request $request, Task $task): RedirectResponse
+    {
+        Gate::authorize('update', $task);
+
+        /** @var User $user */
+        $user = $request->user();
+        $timezone = $user->timezone ?: 'Asia/Jakarta';
+
+        $validated = $request->validate([
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'priority' => ['sometimes', 'string', Rule::in(['low', 'medium', 'high', 'urgent'])],
+            'project_id' => ['nullable', 'uuid'],
+            'due_date' => ['nullable', 'date_format:Y-m-d'],
+            'due_time' => ['nullable', 'date_format:H:i'],
+        ]);
+
+        if (array_key_exists('title', $validated)) {
+            $task->title = trim($validated['title']);
+        }
+
+        if (array_key_exists('description', $validated)) {
+            $task->description = $validated['description'];
+        }
+
+        if (array_key_exists('priority', $validated)) {
+            $task->priority = match ($validated['priority']) {
+                'low' => Priority::Low,
+                'high' => Priority::High,
+                'urgent' => Priority::Urgent,
+                default => Priority::Medium,
+            };
+        }
+
+        if (array_key_exists('project_id', $validated)) {
+            if ($validated['project_id'] === null) {
+                $task->project_id = null;
+                $task->column_id = null;
+            } else {
+                $project = Project::query()
+                    ->where('id', $validated['project_id'])
+                    ->where('user_id', $user->id)
+                    ->firstOrFail();
+                $task->project_id = $project->id;
+                $task->column_id = Column::query()
+                    ->where('project_id', $project->id)
+                    ->where('is_done_column', false)
+                    ->orderBy('position')
+                    ->value('id');
+            }
+        }
+
+        if (array_key_exists('due_date', $validated)) {
+            if ($validated['due_date'] === null) {
+                $task->due_at = null;
+                $task->due_has_time = false;
+            } elseif (! empty($validated['due_time'])) {
+                $task->due_at = CarbonImmutable::createFromFormat(
+                    'Y-m-d H:i',
+                    $validated['due_date'].' '.$validated['due_time'],
+                    $timezone,
+                )->utc();
+                $task->due_has_time = true;
+            } else {
+                $task->due_at = CarbonImmutable::createFromFormat('Y-m-d', $validated['due_date'], $timezone)
+                    ->endOfDay()
+                    ->utc();
+                $task->due_has_time = false;
+            }
+        }
+
+        $task->save();
+        $user->update(['last_active_at' => now()]);
+
+        return back();
+    }
+
+    public function toggle(Request $request, Task $task): RedirectResponse
+    {
+        Gate::authorize('update', $task);
+
+        $task->completed_at = $task->completed_at ? null : now();
+        $task->save();
+
+        $request->user()->update(['last_active_at' => now()]);
+
+        return back();
+    }
+
+    public function destroy(Request $request, Task $task): RedirectResponse
+    {
+        Gate::authorize('delete', $task);
+
+        $task->delete();
+
+        return back();
+    }
+
+    public function restore(Request $request, string $taskId): RedirectResponse
+    {
+        $task = Task::withTrashed()->findOrFail($taskId);
+        Gate::authorize('restore', $task);
+
+        $task->restore();
+
+        return back();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public static function serializeTask(Task $task, string $timezone): array
+    {
+        $dueLocal = $task->due_at
+            ? CarbonImmutable::parse($task->due_at)->setTimezone($timezone)
+            : null;
+
+        return [
+            'id' => $task->id,
+            'title' => $task->title,
+            'description' => $task->description,
+            'priority' => $task->priority->slug(),
+            'position' => $task->position,
+            'due_date' => $dueLocal?->toDateString(),
+            'due_time' => ($dueLocal && $task->due_has_time) ? $dueLocal->format('H:i') : null,
+            'due_has_time' => $task->due_has_time,
+            'completed_at' => $task->completed_at?->toIso8601String(),
+            'project_id' => $task->project_id,
+            'column_id' => $task->column_id,
+            'project' => $task->project ? [
+                'id' => $task->project->id,
+                'name' => $task->project->name,
+                'icon' => $task->project->icon,
+                'color_theme' => $task->project->color_theme->value,
+            ] : null,
+        ];
+    }
+}

@@ -2,6 +2,7 @@ import { Link, useForm, usePage } from '@inertiajs/react';
 import {
   CalendarDays,
   FolderKanban,
+  Inbox,
   LogOut,
   Plus,
   Search,
@@ -45,9 +46,10 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
   };
 
   const navItems = [
-    { label: 'Hari Ini', href: route('dashboard'), icon: Sun, match: '/dashboard' },
-    { label: 'Proyek', href: route('dashboard'), icon: FolderKanban, match: '/projects' },
-    { label: 'Kalender', href: route('dashboard'), icon: CalendarDays, match: '/calendar' },
+    { label: 'Hari Ini', href: route('today.index'), icon: Sun, match: '/today' },
+    { label: 'Inbox', href: route('inbox.index'), icon: Inbox, match: '/inbox' },
+    { label: 'Proyek', href: route('today.index'), icon: FolderKanban, match: '/projects' },
+    { label: 'Kalender', href: route('today.index'), icon: CalendarDays, match: '/calendar' },
   ];
 
   const initials = auth.user.name
@@ -238,18 +240,18 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
         style={{ marginBottom: 'env(safe-area-inset-bottom)' }}
       >
         <Link
-          href={route('dashboard')}
+          href={route('today.index')}
           aria-label="Hari Ini"
           className="flex h-11 w-11 items-center justify-center rounded-full text-canvas/80 hover:text-canvas"
         >
           <Sun className="h-5 w-5" />
         </Link>
         <Link
-          href={route('dashboard')}
-          aria-label="Proyek"
+          href={route('inbox.index')}
+          aria-label="Inbox"
           className="flex h-11 w-11 items-center justify-center rounded-full text-canvas/80 hover:text-canvas"
         >
-          <FolderKanban className="h-5 w-5" />
+          <Inbox className="h-5 w-5" />
         </Link>
         <button
           type="button"
@@ -260,11 +262,11 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
           <Plus className="h-6 w-6" />
         </button>
         <Link
-          href={route('dashboard')}
-          aria-label="Kalender"
+          href={route('today.index')}
+          aria-label="Proyek"
           className="flex h-11 w-11 items-center justify-center rounded-full text-canvas/80 hover:text-canvas"
         >
-          <CalendarDays className="h-5 w-5" />
+          <FolderKanban className="h-5 w-5" />
         </Link>
         <Link
           href={route('profile.edit')}

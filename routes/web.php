@@ -1,8 +1,11 @@
 <?php
 
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\InboxController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\TodayController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -84,12 +87,20 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/dashboard', function (Request $request) {
-    if (! $request->user()->onboarding_done) {
-        return redirect()->route('onboarding.show');
-    }
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/dashboard', function (Request $request) {
+        return $request->user()->onboarding_done
+            ? redirect()->route('today.index')
+            : redirect()->route('onboarding.show');
+    })->name('dashboard');
+    Route::get('/today', TodayController::class)->name('today.index');
+    Route::get('/inbox', InboxController::class)->name('inbox.index');
 
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+    Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
+    Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
+    Route::post('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
+    Route::post('/tasks/{taskId}/restore', [TaskController::class, 'restore'])->name('tasks.restore');
+});
 
 require __DIR__.'/auth.php';
