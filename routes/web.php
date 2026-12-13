@@ -1,12 +1,19 @@
 <?php
 
+use App\Http\Controllers\DemoController;
+use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Welcome');
 })->name('home');
+
+Route::post('/demo', [DemoController::class, 'store'])
+    ->middleware('throttle:10,1')
+    ->name('demo.store');
 
 Route::get('/about', function () {
     return Inertia::render('StaticPage', [
@@ -67,14 +74,22 @@ Route::get('/terms', function () {
     ]);
 })->name('terms');
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
+    Route::get('/onboarding', [OnboardingController::class, 'show'])->name('onboarding.show');
+    Route::post('/onboarding', [OnboardingController::class, 'store'])->name('onboarding.store');
+    Route::post('/demo/convert', [DemoController::class, 'convert'])->name('demo.convert');
+
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+Route::get('/dashboard', function (Request $request) {
+    if (! $request->user()->onboarding_done) {
+        return redirect()->route('onboarding.show');
+    }
+
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
 
 require __DIR__.'/auth.php';

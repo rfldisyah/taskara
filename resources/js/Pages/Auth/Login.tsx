@@ -91,15 +91,22 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         </PillButton>
       </form>
 
-      <p className="mt-6 text-center text-sm text-ink-muted">
-        Belum punya akun?{' '}
-        <Link
-          href={route('register')}
-          className="font-semibold text-brand-ink hover:underline"
-        >
-          Daftar gratis
+      <div className="mt-6 space-y-3 border-t-2 border-line pt-5 text-center">
+        <Link href={route('demo.store')} method="post" as="button" className="w-full">
+          <PillButton variant="secondary" className="w-full">
+            Coba Demo Instan (Tanpa Daftar)
+          </PillButton>
         </Link>
-      </p>
+        <p className="text-sm text-ink-muted">
+          Belum punya akun?{' '}
+          <Link
+            href={route('register')}
+            className="font-semibold text-brand-ink hover:underline"
+          >
+            Daftar gratis
+          </Link>
+        </p>
+      </div>
     </GuestLayout>
   );
 }

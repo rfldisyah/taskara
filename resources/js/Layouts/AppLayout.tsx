@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link, useForm, usePage } from '@inertiajs/react';
 import {
   CalendarDays,
   FolderKanban,
@@ -6,9 +6,13 @@ import {
   Plus,
   Search,
   Settings,
+  Sparkles,
   Sun,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { Input } from '@/Components/ui/Input';
+import { Modal } from '@/Components/ui/Modal';
+import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
 import { cn } from '@/lib/cn';
 import type { PageProps } from '@/types';
@@ -21,6 +25,24 @@ interface AppLayoutProps {
 export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) {
   const { auth } = usePage<PageProps>().props;
   const currentUrl = usePage().url;
+  const [showConvertModal, setShowConvertModal] = useState(false);
+
+  const convertForm = useForm({
+    name: '',
+    email: '',
+    password: '',
+    password_confirmation: '',
+  });
+
+  const handleConvertDemo = (e: FormEvent) => {
+    e.preventDefault();
+    convertForm.post(route('demo.convert'), {
+      onSuccess: () => {
+        setShowConvertModal(false);
+        convertForm.reset();
+      },
+    });
+  };
 
   const navItems = [
     { label: 'Hari Ini', href: route('dashboard'), icon: Sun, match: '/dashboard' },
@@ -128,8 +150,86 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
 
       {/* Main Content */}
       <main className="mx-auto max-w-[1440px] px-4 pb-28 pt-6 md:pl-28 md:pr-8 md:pb-10 md:pt-8">
+        {auth.user.is_demo ? (
+          <div className="mb-6 flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-ink bg-butter px-4 py-3 shadow-hard-sm sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2.5 text-sm font-medium text-ink">
+              <Sparkles className="h-4 w-4 shrink-0" />
+              <span>
+                Kamu sedang mencoba <strong>Demo Instan</strong> (akun sementara dihapus otomatis dalam 24 jam).
+              </span>
+            </div>
+            <PillButton
+              size="sm"
+              variant="dark"
+              onClick={() => setShowConvertModal(true)}
+              className="shrink-0"
+            >
+              Simpan akun ini
+            </PillButton>
+          </div>
+        ) : null}
+
         {children}
       </main>
+
+      <Modal
+        open={showConvertModal}
+        onClose={() => setShowConvertModal(false)}
+        title="Simpan Akun Demo"
+      >
+        <form onSubmit={handleConvertDemo} className="space-y-4">
+          <p className="text-sm text-ink-soft">
+            Buat akun permanen agar semua proyek dan tugas yang sudah kamu buat tidak ikut terhapus.
+          </p>
+          <Input
+            label="Nama"
+            name="name"
+            value={convertForm.data.name}
+            onChange={(e) => convertForm.setData('name', e.target.value)}
+            placeholder="Namamu"
+            required
+            error={convertForm.errors.name}
+          />
+          <Input
+            label="Email"
+            type="email"
+            name="email"
+            value={convertForm.data.email}
+            onChange={(e) => convertForm.setData('email', e.target.value)}
+            placeholder="nama@email.com"
+            required
+            error={convertForm.errors.email}
+          />
+          <Input
+            label="Kata Sandi"
+            type="password"
+            name="password"
+            value={convertForm.data.password}
+            onChange={(e) => convertForm.setData('password', e.target.value)}
+            placeholder="Minimal 8 karakter"
+            required
+            error={convertForm.errors.password}
+          />
+          <Input
+            label="Konfirmasi Kata Sandi"
+            type="password"
+            name="password_confirmation"
+            value={convertForm.data.password_confirmation}
+            onChange={(e) => convertForm.setData('password_confirmation', e.target.value)}
+            placeholder="Ulangi kata sandi"
+            required
+            error={convertForm.errors.password_confirmation}
+          />
+          <div className="flex justify-end gap-2 pt-2">
+            <PillButton variant="secondary" onClick={() => setShowConvertModal(false)}>
+              Batal
+            </PillButton>
+            <PillButton type="submit" disabled={convertForm.processing}>
+              {convertForm.processing ? 'Menyimpan...' : 'Simpan Permanen'}
+            </PillButton>
+          </div>
+        </form>
+      </Modal>
 
       {/* Mobile Floating Bottom Pill Bar (< 768px) */}
       <nav

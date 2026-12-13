@@ -159,10 +159,18 @@ export default function Welcome({ auth }: WelcomeProps) {
                   {auth.user ? 'Lanjut ke Hari Ini' : 'Mulai Gratis'}
                 </PillButton>
               </Link>
-              <a href="#playground">
-                <PillButton variant="secondary" size="lg">
-                  Coba Playground
-                </PillButton>
+              {!auth.user ? (
+                <Link href={route('demo.store')} method="post" as="button">
+                  <PillButton variant="secondary" size="lg">
+                    Coba Demo Instan
+                  </PillButton>
+                </Link>
+              ) : null}
+              <a
+                href="#playground"
+                className="px-2 py-2 text-sm font-semibold text-ink-soft hover:text-ink hover:underline"
+              >
+                Lihat Playground
               </a>
             </div>
           </div>
