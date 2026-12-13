@@ -1,18 +1,71 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::get('/', function () {
-    return Inertia::render('Welcome', [
-        'canLogin' => Route::has('login'),
-        'canRegister' => Route::has('register'),
-        'laravelVersion' => Application::VERSION,
-        'phpVersion' => PHP_VERSION,
+    return Inertia::render('Welcome');
+})->name('home');
+
+Route::get('/about', function () {
+    return Inertia::render('StaticPage', [
+        'title' => 'Tentang Taskara',
+        'subtitle' => 'Kerja tertata, hidup lebih ringan.',
+        'sections' => [
+            [
+                'heading' => 'Kenapa Taskara dibuat?',
+                'body' => 'Taskara adalah aplikasi manajemen tugas pribadi yang dirancang agar hangat, cepat, dan tidak membuat kewalahan. Fokus utamanya adalah mencatat tugas secepat mungkin, tahu apa yang harus dikerjakan hari ini, dan merasa puas saat menyelesaikannya.',
+            ],
+            [
+                'heading' => 'Gratis sepenuhnya',
+                'body' => 'Tidak ada paket berbayar, tidak ada iklan, dan tidak ada batasan buatan. Seluruh data milikmu dan bisa diekspor atau dihapus kapan saja.',
+            ],
+            [
+                'heading' => 'Teknologi di balik Taskara',
+                'body' => 'Dibangun dengan Laravel 13, MySQL, React 19, Inertia.js, TypeScript, dan Tailwind CSS v4.',
+            ],
+        ],
     ]);
-});
+})->name('about');
+
+Route::get('/privacy', function () {
+    return Inertia::render('StaticPage', [
+        'title' => 'Kebijakan Privasi',
+        'subtitle' => 'Transparan, minimal, dan menghormati privasimu.',
+        'sections' => [
+            [
+                'heading' => 'Data yang kami kumpulkan',
+                'body' => 'Kami hanya menyimpan data yang diperlukan untuk menjalankan akunmu: nama, alamat email, kata sandi terenkripsi, serta proyek dan tugas yang kamu buat sendiri.',
+            ],
+            [
+                'heading' => 'Tidak ada iklan atau penjualan data',
+                'body' => 'Taskara tidak pernah menjual data pengguna, tidak menampilkan iklan, dan tidak membagikan isi tugasmu ke pihak ketiga.',
+            ],
+            [
+                'heading' => 'Hak atas datamu',
+                'body' => 'Kamu berhak mengakses, mengekspor, memperbaiki, dan menghapus akun beserta seluruh datamu kapan saja melalui halaman Pengaturan.',
+            ],
+        ],
+    ]);
+})->name('privacy');
+
+Route::get('/terms', function () {
+    return Inertia::render('StaticPage', [
+        'title' => 'Syarat Layanan',
+        'subtitle' => 'Aturan penggunaan sederhana dan jelas.',
+        'sections' => [
+            [
+                'heading' => 'Penggunaan wajar',
+                'body' => 'Taskara disediakan gratis untuk membantu produktivitas pribadi. Mohon gunakan layanan secara wajar dan tidak melakukan penyalahgunaan sistem atau spam.',
+            ],
+            [
+                'heading' => 'Kepemilikan konten',
+                'body' => 'Seluruh tugas, catatan, dan proyek yang kamu buat tetap menjadi milikmu sepenuhnya.',
+            ],
+        ],
+    ]);
+})->name('terms');
 
 Route::get('/dashboard', function () {
     return Inertia::render('Dashboard');
