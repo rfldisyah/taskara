@@ -16,11 +16,11 @@ interface ProfileEditProps {
 }
 
 const ACCENTS: { id: ProjectTheme; label: string; bg: string }[] = [
-  { id: 'periwinkle', label: 'Periwinkle', bg: 'bg-[#A5B4FC]' },
-  { id: 'butter', label: 'Butter', bg: 'bg-[#FDE68A]' },
-  { id: 'sage', label: 'Sage', bg: 'bg-[#A7F3D0]' },
-  { id: 'peach', label: 'Peach', bg: 'bg-[#FED7AA]' },
-  { id: 'sky', label: 'Sky', bg: 'bg-[#BAE6FD]' },
+  { id: 'periwinkle', label: 'Cobalt', bg: 'bg-[#6366F1]' },
+  { id: 'butter', label: 'Marigold', bg: 'bg-[#FACC15]' },
+  { id: 'sage', label: 'Lime', bg: 'bg-[#A3E635]' },
+  { id: 'peach', label: 'Coral', bg: 'bg-[#FB923C]' },
+  { id: 'sky', label: 'Electric', bg: 'bg-[#38BDF8]' },
 ];
 
 export default function Edit({ status }: ProfileEditProps) {

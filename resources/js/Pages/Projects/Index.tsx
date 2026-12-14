@@ -14,13 +14,12 @@ interface ProjectsIndexProps {
   projects: ProjectListItem[];
 }
 
-const ICONS = ['📁', '💼', '📚', '🌿', '🚀', '🎨', '💡', '🏠'] as const;
 const THEMES: { id: ProjectTheme; label: string; bg: string }[] = [
-  { id: 'periwinkle', label: 'Periwinkle', bg: 'bg-[#A5B4FC]' },
-  { id: 'butter', label: 'Butter', bg: 'bg-[#FDE68A]' },
-  { id: 'sage', label: 'Sage', bg: 'bg-[#A7F3D0]' },
-  { id: 'peach', label: 'Peach', bg: 'bg-[#FED7AA]' },
-  { id: 'sky', label: 'Sky', bg: 'bg-[#BAE6FD]' },
+  { id: 'periwinkle', label: 'Cobalt', bg: 'bg-[#6366F1]' },
+  { id: 'butter', label: 'Marigold', bg: 'bg-[#FACC15]' },
+  { id: 'sage', label: 'Lime', bg: 'bg-[#A3E635]' },
+  { id: 'peach', label: 'Coral', bg: 'bg-[#FB923C]' },
+  { id: 'sky', label: 'Electric', bg: 'bg-[#38BDF8]' },
 ];
 
 export default function ProjectsIndex({ projects }: ProjectsIndexProps) {
@@ -29,12 +28,10 @@ export default function ProjectsIndex({ projects }: ProjectsIndexProps) {
   const form = useForm<{
     name: string;
     description: string;
-    icon: string;
     color_theme: ProjectTheme;
   }>({
     name: '',
     description: '',
-    icon: '📁',
     color_theme: 'periwinkle',
   });
 
@@ -106,14 +103,14 @@ export default function ProjectsIndex({ projects }: ProjectsIndexProps) {
                     padding="none"
                     className="overflow-hidden transition-transform group-hover:-translate-y-0.5"
                   >
-                    <div className={cn('border-b-2 border-ink px-5 py-4', style.header)}>
+                    <div className={cn('border-b border-line px-5 py-4', style.header)}>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-2xl">{project.icon ?? '📁'}</span>
-                        <span className="rounded-full border border-ink bg-surface px-2.5 py-0.5 text-xs font-bold tabular-nums text-ink">
+                        <span className={cn('h-3.5 w-3.5 rounded-full border border-[#18181B]', style.dot)} />
+                        <span className="rounded-full bg-white/90 px-2.5 py-0.5 text-xs font-bold tabular-nums text-[#18181B]">
                           {project.completed_tasks_count}/{project.tasks_count}
                         </span>
                       </div>
-                      <h2 className="mt-2 font-display text-lg font-bold text-ink">
+                      <h2 className="mt-2 font-display text-lg font-bold text-[#18181B]">
                         {project.name}
                       </h2>
                     </div>
@@ -166,7 +163,7 @@ export default function ProjectsIndex({ projects }: ProjectsIndexProps) {
                   className="flex items-center justify-between rounded-2xl border-[1.5px] border-line bg-canvas-sunken px-4 py-3"
                 >
                   <div className="flex items-center gap-2.5">
-                    <span>{project.icon ?? '📁'}</span>
+                    <span className={cn('h-3 w-3 rounded-full border border-ink', themeStyle[project.color_theme].dot)} />
                     <span className="text-sm font-semibold text-ink-soft">
                       {project.name}
                     </span>
@@ -210,27 +207,6 @@ export default function ProjectsIndex({ projects }: ProjectsIndexProps) {
             onChange={(e) => form.setData('description', e.target.value)}
             placeholder="Catatan singkat tentang proyek ini"
           />
-
-          <div className="space-y-1.5">
-            <span className="block text-sm font-semibold text-ink">Ikon</span>
-            <div className="flex flex-wrap gap-2">
-              {ICONS.map((icon) => (
-                <button
-                  key={icon}
-                  type="button"
-                  onClick={() => form.setData('icon', icon)}
-                  className={cn(
-                    'flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border-2 text-lg',
-                    form.data.icon === icon
-                      ? 'border-ink bg-brand-tint shadow-hard-sm'
-                      : 'border-line bg-surface hover:border-ink/50',
-                  )}
-                >
-                  {icon}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div className="space-y-1.5">
             <span className="block text-sm font-semibold text-ink">Warna Tema</span>

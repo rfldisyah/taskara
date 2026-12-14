@@ -70,12 +70,20 @@ export interface User {
   is_demo: boolean;
 }
 
+export interface TaskStats {
+  all: number;
+  pending: number;
+  completed: number;
+  trash: number;
+}
+
 export type PageProps<
   T extends Record<string, unknown> = Record<string, unknown>,
 > = T & {
   auth: {
     user: User;
     projects?: ProjectSummary[];
+    taskStats?: TaskStats | null;
   };
 };
 

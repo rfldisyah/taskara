@@ -62,8 +62,7 @@ export default function Trash({ tasks }: TrashPageProps) {
                     {task.title}
                   </p>
                   {task.project ? (
-                    <span className="mt-1 inline-block rounded-full bg-canvas-sunken px-2 py-0.5 text-xs font-medium text-ink-muted">
-                      {task.project.icon ? `${task.project.icon} ` : ''}
+                    <span className="mt-1 inline-block rounded-full bg-canvas-sunken px-2.5 py-0.5 text-xs font-medium text-ink-muted">
                       {task.project.name}
                     </span>
                   ) : null}

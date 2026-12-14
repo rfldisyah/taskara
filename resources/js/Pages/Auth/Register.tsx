@@ -1,8 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
-import { SocialAuthButtons } from '@/Components/auth/SocialAuthButtons';
 import { MoimoiSquad } from '@/Components/illustrations/KaraBuddies';
-import { BentoCard } from '@/Components/ui/BentoCard';
 import { Input } from '@/Components/ui/Input';
 import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
@@ -23,36 +21,39 @@ export default function Register() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-8">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
       <Head title="Daftar" />
 
-      <div className="w-full max-w-md space-y-5">
-        <div className="text-center">
-          <Link href="/" className="inline-block">
-            <TaskaraLogo className="text-4xl" />
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-[32px] border border-line bg-surface shadow-hard-lg md:grid-cols-12">
+        {/* Left Panel: Cartoon & Hello Animation */}
+        <div className="flex flex-col justify-between bg-gradient-to-br from-[#EEF0FF] via-[#F4F2FF] to-[#FFF9EB] p-6 md:col-span-6 md:p-8">
+          <Link href="/" className="inline-block w-fit">
+            <TaskaraLogo />
           </Link>
-        </div>
 
-        <BentoCard surface="default" elevation="hardLg" padding="md" className="space-y-5">
-          <MoimoiSquad />
-
-          <div className="text-center">
-            <h1 className="font-display text-2xl font-bold text-ink">
-              Buat Akun Gratis
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              Gratis selamanya, tanpa iklan. Datamu milikmu.
-            </p>
+          <div className="my-6">
+            <MoimoiSquad className="h-48 sm:h-56" />
           </div>
 
-          <SocialAuthButtons />
+          <div className="space-y-1">
+            <p className="font-display text-xl font-bold text-[#18181B]">
+              Gratis selamanya, tanpa iklan.
+            </p>
+            <p className="text-sm text-[#3F3F46]">
+              Mulai catat tugas dalam hitungan detik dan atur harimu lebih tenang.
+            </p>
+          </div>
+        </div>
 
-          <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-line" />
-            <span className="mx-3 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              atau daftar dengan email
-            </span>
-            <div className="flex-grow border-t border-line" />
+        {/* Right Panel: Manual Registration Form */}
+        <div className="flex flex-col justify-center p-6 md:col-span-6 md:p-10">
+          <div className="mb-6">
+            <h1 className="font-display text-2xl font-bold text-ink">
+              Buat Akun Baru
+            </h1>
+            <p className="mt-1 text-sm text-ink-muted">
+              Isi data singkat di bawah untuk mulai memakai Taskara.
+            </p>
           </div>
 
           <form onSubmit={submit} className="space-y-3.5">
@@ -62,6 +63,7 @@ export default function Register() {
               name="name"
               value={data.name}
               autoComplete="name"
+              autoFocus
               placeholder="Refaldi"
               required
               onChange={(e) => setData('name', e.target.value)}
@@ -109,7 +111,7 @@ export default function Register() {
             </PillButton>
           </form>
 
-          <p className="border-t border-line pt-4 text-center text-sm text-ink-muted">
+          <p className="mt-6 border-t border-line pt-4 text-center text-sm text-ink-muted">
             Sudah punya akun?{' '}
             <Link
               href={route('login')}
@@ -118,8 +120,8 @@ export default function Register() {
               Masuk di sini
             </Link>
           </p>
-        </BentoCard>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

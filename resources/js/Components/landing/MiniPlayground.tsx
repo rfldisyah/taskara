@@ -14,14 +14,30 @@ import {
 import { ArrowRight, GripVertical, Plus, RotateCcw } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { z } from 'zod';
+import { FloralDoodle, PeekBuddy } from '@/Components/illustrations/KaraBuddies';
 import { PillButton } from '@/Components/ui/PillButton';
 import { cn } from '@/lib/cn';
 import { PRIORITIES, priorityStyle, type Priority } from '@/lib/tokens';
 
 const PLAYGROUND_COLUMNS = [
-  { id: 'todo', title: 'To Do', badgeBg: 'bg-canvas-sunken' },
-  { id: 'in_progress', title: 'In Progress', badgeBg: 'bg-brand-soft' },
-  { id: 'done', title: 'Done', badgeBg: 'bg-sage' },
+  {
+    id: 'todo',
+    title: 'To Do',
+    colBg: 'bg-[#FEF9C3]',
+    badgeBg: 'bg-[#FACC15]',
+  },
+  {
+    id: 'in_progress',
+    title: 'In Progress',
+    colBg: 'bg-[#EEF0FF]',
+    badgeBg: 'bg-[#94A3FF]',
+  },
+  {
+    id: 'done',
+    title: 'Done',
+    colBg: 'bg-[#ECFCCB]',
+    badgeBg: 'bg-[#A3E635]',
+  },
 ] as const;
 
 type PlaygroundStatus = (typeof PLAYGROUND_COLUMNS)[number]['id'];
@@ -90,11 +106,17 @@ function loadInitialTasks(): PlaygroundTask[] {
 
 interface DraggableTaskCardProps {
   task: PlaygroundTask;
+  index: number;
   onAdvance: (id: string) => void;
   isOverlay?: boolean;
 }
 
-function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTaskCardProps) {
+function DraggableTaskCard({
+  task,
+  index,
+  onAdvance,
+  isOverlay = false,
+}: DraggableTaskCardProps) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
     id: task.id,
   });
@@ -104,16 +126,18 @@ function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTask
     : undefined;
 
   const priority = priorityStyle[task.priority];
+  const floatTilt = index % 2 === 0 ? '-rotate-1' : 'rotate-1';
 
   return (
     <div
       ref={setNodeRef}
       style={style}
       className={cn(
-        'group rounded-task border-[1.5px] border-line bg-surface p-3.5 transition-shadow',
+        'group rounded-2xl border-2 border-[#18181B] bg-white p-3.5 text-[#18181B] shadow-hard-sm transition-all duration-150 hover:rotate-0 hover:-translate-y-0.5 hover:shadow-hard',
+        !isOverlay && floatTilt,
         isDragging && 'opacity-40',
-        isOverlay && 'border-2 border-ink shadow-hard rotate-1',
-        task.status === 'done' && 'opacity-75',
+        isOverlay && 'rotate-2 shadow-hard-lg',
+        task.status === 'done' && 'opacity-80',
       )}
     >
       <div className="flex items-start justify-between gap-2">
@@ -122,15 +146,15 @@ function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTask
           {...listeners}
           {...attributes}
           aria-label={`Seret tugas ${task.title}`}
-          className="mt-0.5 cursor-grab touch-none rounded p-0.5 text-ink-muted hover:bg-canvas-sunken hover:text-ink active:cursor-grabbing"
+          className="mt-0.5 cursor-grab touch-none rounded p-0.5 text-[#18181B]/50 hover:bg-canvas-sunken hover:text-[#18181B] active:cursor-grabbing"
         >
           <GripVertical className="h-4 w-4" />
         </button>
 
         <p
           className={cn(
-            'flex-1 text-sm font-semibold text-ink',
-            task.status === 'done' && 'line-through text-ink-muted',
+            'flex-1 text-sm font-bold text-[#18181B]',
+            task.status === 'done' && 'line-through text-[#18181B]/55',
           )}
         >
           {task.title}
@@ -141,7 +165,7 @@ function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTask
           onClick={() => onAdvance(task.id)}
           title="Pindah ke kolom berikutnya"
           aria-label={`Pindah ${task.title} ke kolom berikutnya`}
-          className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line bg-canvas-sunken text-ink-soft transition-colors hover:border-ink hover:bg-brand-soft hover:text-ink"
+          className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#18181B] bg-canvas-sunken text-[#18181B] transition-colors hover:bg-lime"
         >
           <ArrowRight className="h-3.5 w-3.5" />
         </button>
@@ -150,14 +174,14 @@ function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTask
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5 pl-6">
         <span
           className={cn(
-            'inline-flex items-center rounded-full border border-ink/20 px-2 py-0.5 text-[11px] font-semibold text-ink',
+            'inline-flex items-center rounded-full border border-[#18181B] px-2.5 py-0.5 text-[11px] font-bold text-[#18181B]',
             priority.bg,
           )}
         >
           {priority.label}
         </span>
         {task.tag ? (
-          <span className="rounded-full bg-canvas-sunken px-2 py-0.5 text-[11px] font-medium text-ink-muted">
+          <span className="rounded-full bg-[#F1F5F9] px-2.5 py-0.5 text-[11px] font-semibold text-[#334155]">
             {task.tag}
           </span>
         ) : null}
@@ -169,44 +193,62 @@ function DraggableTaskCard({ task, onAdvance, isOverlay = false }: DraggableTask
 interface DroppableColumnProps {
   id: PlaygroundStatus;
   title: string;
+  colBg: string;
   badgeBg: string;
   tasks: PlaygroundTask[];
   onAdvance: (id: string) => void;
+  showPeek?: boolean;
 }
 
-function DroppableColumn({ id, title, badgeBg, tasks, onAdvance }: DroppableColumnProps) {
+function DroppableColumn({
+  id,
+  title,
+  colBg,
+  badgeBg,
+  tasks,
+  onAdvance,
+  showPeek = false,
+}: DroppableColumnProps) {
   const { setNodeRef, isOver } = useDroppable({ id });
 
   return (
     <div
       ref={setNodeRef}
       className={cn(
-        'flex min-h-[240px] flex-col rounded-2xl border-2 p-3 transition-colors',
-        isOver
-          ? 'border-ink bg-brand-tint'
-          : 'border-line bg-canvas-sunken/80',
+        'relative flex min-h-[250px] flex-col rounded-3xl border-2 border-[#18181B] p-3.5 shadow-hard-sm transition-all',
+        colBg,
+        isOver && 'ring-4 ring-lime',
       )}
     >
+      {showPeek ? (
+        <PeekBuddy className="pointer-events-none absolute -top-9 right-4 h-10 w-12" />
+      ) : null}
+
       <div className="mb-3 flex items-center justify-between px-1">
         <span
           className={cn(
-            'inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-ink px-3 py-0.5 text-xs font-bold text-ink',
+            'inline-flex items-center rounded-full border-2 border-[#18181B] px-3 py-0.5 font-display text-xs font-extrabold text-[#18181B]',
             badgeBg,
           )}
         >
           {title}
         </span>
-        <span className="text-xs font-semibold tabular-nums text-ink-muted">
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full border border-[#18181B] bg-white px-1.5 text-xs font-extrabold tabular-nums text-[#18181B]">
           {tasks.length}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2.5">
-        {tasks.map((task) => (
-          <DraggableTaskCard key={task.id} task={task} onAdvance={onAdvance} />
+      <div className="flex flex-1 flex-col gap-3">
+        {tasks.map((task, idx) => (
+          <DraggableTaskCard
+            key={task.id}
+            task={task}
+            index={idx}
+            onAdvance={onAdvance}
+          />
         ))}
         {tasks.length === 0 ? (
-          <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-line p-4 text-center text-xs text-ink-muted">
+          <div className="flex flex-1 items-center justify-center rounded-2xl border-2 border-dashed border-[#18181B]/25 bg-white/50 p-4 text-center text-xs font-semibold text-[#18181B]/60">
             Seret kartu ke sini
           </div>
         ) : null}
@@ -300,70 +342,84 @@ export function MiniPlayground() {
   const activeTask = activeId ? tasks.find((t) => t.id === activeId) : undefined;
 
   return (
-    <div className="rounded-card border border-line bg-surface p-4 shadow-hard-lg md:p-6">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span className="inline-block rounded-full bg-butter px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
-            Mini-Playground
-          </span>
-          <h3 className="mt-1.5 font-display text-lg font-bold text-ink">
-            Coba geser kartu tugasmu langsung di sini
-          </h3>
+    <div className="relative overflow-hidden rounded-[32px] border-2 border-[#18181B] bg-cobalt p-5 text-white shadow-hard-lg md:p-7">
+      <FloralDoodle
+        className="pointer-events-none absolute -right-8 -top-8 opacity-40"
+        color="#C5F16D"
+      />
+
+      <div className="relative z-10">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <span className="inline-block rounded-full border border-[#18181B] bg-butter px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-[#18181B]">
+              Mini-Playground
+            </span>
+            <h3 className="mt-2 font-display text-xl font-extrabold text-white">
+              Coba geser kartu tugasmu langsung di sini
+            </h3>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-full border-2 border-[#18181B] bg-white px-3.5 py-1.5 text-xs font-bold text-[#18181B] shadow-hard-sm transition-transform hover:-translate-y-0.5"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Reset contoh
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          className="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-full border border-line bg-canvas-sunken px-3 py-1.5 text-xs font-semibold text-ink-soft hover:border-ink hover:text-ink"
+        <form onSubmit={handleAddTask} className="mb-6 flex gap-2.5">
+          <input
+            type="text"
+            value={newTitle}
+            onChange={(e) => setNewTitle(e.target.value)}
+            placeholder="Ketik tugas baru untuk dicoba..."
+            aria-label="Tambah tugas di playground"
+            className="flex-1 rounded-full border-2 border-[#18181B] bg-white px-5 py-2.5 text-sm font-medium text-[#18181B] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-lime"
+          />
+          <PillButton type="submit" variant="lime" size="md" className="shrink-0">
+            <Plus className="h-4 w-4" />
+            Tambah
+          </PillButton>
+        </form>
+
+        <DndContext
+          sensors={sensors}
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
         >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Reset contoh
-        </button>
+          <div className="grid gap-4 pt-2 md:grid-cols-3">
+            {PLAYGROUND_COLUMNS.map((col, idx) => (
+              <DroppableColumn
+                key={col.id}
+                id={col.id}
+                title={col.title}
+                colBg={col.colBg}
+                badgeBg={col.badgeBg}
+                tasks={tasks.filter((t) => t.status === col.id)}
+                onAdvance={handleAdvance}
+                showPeek={idx === 1}
+              />
+            ))}
+          </div>
+
+          <DragOverlay>
+            {activeTask ? (
+              <DraggableTaskCard
+                task={activeTask}
+                index={0}
+                onAdvance={() => {}}
+                isOverlay
+              />
+            ) : null}
+          </DragOverlay>
+        </DndContext>
+
+        <p className="mt-4 text-xs font-medium text-white/80">
+          Tersimpan otomatis di browsermu (localStorage) tanpa perlu login.
+        </p>
       </div>
-
-      <form onSubmit={handleAddTask} className="mb-4 flex gap-2">
-        <input
-          type="text"
-          value={newTitle}
-          onChange={(e) => setNewTitle(e.target.value)}
-          placeholder="Ketik tugas baru untuk dicoba..."
-          aria-label="Tambah tugas di playground"
-          className="flex-1 rounded-[14px] border-2 border-line bg-canvas px-4 py-2 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
-        />
-        <PillButton type="submit" size="sm" className="shrink-0">
-          <Plus className="h-4 w-4" />
-          Tambah
-        </PillButton>
-      </form>
-
-      <DndContext
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <div className="grid gap-3 md:grid-cols-3">
-          {PLAYGROUND_COLUMNS.map((col) => (
-            <DroppableColumn
-              key={col.id}
-              id={col.id}
-              title={col.title}
-              badgeBg={col.badgeBg}
-              tasks={tasks.filter((t) => t.status === col.id)}
-              onAdvance={handleAdvance}
-            />
-          ))}
-        </div>
-
-        <DragOverlay>
-          {activeTask ? (
-            <DraggableTaskCard task={activeTask} onAdvance={() => {}} isOverlay />
-          ) : null}
-        </DragOverlay>
-      </DndContext>
-
-      <p className="mt-3 text-xs text-ink-muted">
-        Tersimpan otomatis di browsermu (localStorage) tanpa perlu login.
-      </p>
     </div>
   );
 }

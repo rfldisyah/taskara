@@ -8,17 +8,17 @@ const pillButtonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-cobalt text-white border border-cobalt shadow-hard-sm hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0',
+          'bg-cobalt text-white border-2 border-[#18181B] shadow-hard-sm hover:-translate-y-0.5 hover:shadow-hard active:translate-y-0 active:shadow-none',
         lime:
-          'bg-lime text-[#18181B] border border-lime-edge/50 shadow-hard-sm hover:brightness-95 hover:-translate-y-0.5 active:translate-y-0',
+          'bg-lime text-[#18181B] border-2 border-[#18181B] shadow-hard-sm hover:-translate-y-0.5 hover:shadow-hard active:translate-y-0 active:shadow-none',
         secondary:
-          'bg-surface text-ink border border-line shadow-soft hover:border-ink/40 hover:-translate-y-0.5 active:translate-y-0',
+          'bg-surface text-ink border-2 border-[#18181B] shadow-hard-sm hover:bg-canvas-sunken hover:-translate-y-0.5 active:translate-y-0 active:shadow-none',
         dark:
-          'bg-[#18181B] text-white border border-[#18181B] shadow-hard-sm hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0',
+          'bg-[#18181B] text-white border-2 border-[#18181B] shadow-hard-sm hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 active:shadow-none',
         danger:
-          'bg-coral text-[#18181B] border border-coral-edge/50 shadow-hard-sm hover:-translate-y-0.5 active:translate-y-0',
+          'bg-coral text-[#18181B] border-2 border-[#18181B] shadow-hard-sm hover:-translate-y-0.5 active:translate-y-0 active:shadow-none',
         ghost:
-          'bg-transparent text-ink-soft border border-transparent hover:bg-canvas-sunken hover:text-ink',
+          'bg-transparent text-ink-soft border-2 border-transparent hover:bg-canvas-sunken hover:text-ink',
       },
       size: {
         sm: 'h-9 px-4 text-xs',

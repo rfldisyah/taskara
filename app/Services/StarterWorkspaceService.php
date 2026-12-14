@@ -17,7 +17,7 @@ class StarterWorkspaceService
         $config = match ($purpose) {
             'study' => [
                 'name' => 'Kuliah',
-                'icon' => '📚',
+                'icon' => null,
                 'theme' => ProjectTheme::Sky,
                 'tasks' => [
                     ['title' => 'Catat jadwal UTS & tenggat tugas', 'priority' => Priority::High, 'days' => 0],
@@ -27,7 +27,7 @@ class StarterWorkspaceService
             ],
             'work' => [
                 'name' => 'Kerja',
-                'icon' => '💼',
+                'icon' => null,
                 'theme' => ProjectTheme::Periwinkle,
                 'tasks' => [
                     ['title' => 'Review prioritas kerja hari ini', 'priority' => Priority::High, 'days' => 0],
@@ -37,7 +37,7 @@ class StarterWorkspaceService
             ],
             default => [
                 'name' => 'Pribadi',
-                'icon' => '🌿',
+                'icon' => null,
                 'theme' => ProjectTheme::Sage,
                 'tasks' => [
                     ['title' => 'Olahraga ringan 20 menit', 'priority' => Priority::Medium, 'days' => 0],
@@ -62,7 +62,7 @@ class StarterWorkspaceService
     private function createProjectWithTasks(
         User $user,
         string $name,
-        string $icon,
+        ?string $icon,
         ProjectTheme $theme,
         array $tasks,
     ): void {

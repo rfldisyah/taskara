@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Task;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -48,6 +49,14 @@ class HandleInertiaRequests extends Middleware
                         ])
                         ->values()
                     : [],
+                'taskStats' => $user
+                    ? fn () => [
+                        'all' => Task::where('user_id', $user->id)->count(),
+                        'pending' => Task::where('user_id', $user->id)->whereNull('completed_at')->count(),
+                        'completed' => Task::where('user_id', $user->id)->whereNotNull('completed_at')->count(),
+                        'trash' => Task::onlyTrashed()->where('user_id', $user->id)->count(),
+                    ]
+                    : null,
             ],
         ];
     }

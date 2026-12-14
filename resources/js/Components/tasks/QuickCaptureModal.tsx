@@ -195,7 +195,7 @@ export function QuickCaptureModal({ open, onClose }: QuickCaptureModalProps) {
                 <span className="inline-flex items-center gap-1 rounded-full border border-ink bg-butter px-2.5 py-0.5 text-xs font-semibold text-ink">
                   <Folder className="h-3 w-3" />
                   {matchedProject
-                    ? `${matchedProject.icon ? `${matchedProject.icon} ` : ''}${matchedProject.name}`
+                    ? matchedProject.name
                     : `Proyek baru: #${effectiveProjectName}`}
                   <button
                     type="button"

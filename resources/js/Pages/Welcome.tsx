@@ -1,15 +1,4 @@
 import { Head, Link } from '@inertiajs/react';
-import {
-  CalendarCheck,
-  CheckCircle2,
-  Flame,
-  Layers,
-  ShieldCheck,
-  Sparkles,
-  Timer,
-  WifiOff,
-  Zap,
-} from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { CloverBuddy, FloralDoodle } from '@/Components/illustrations/KaraBuddies';
 import { MiniPlayground } from '@/Components/landing/MiniPlayground';
@@ -21,51 +10,6 @@ import type { PageProps } from '@/types';
 interface WelcomeProps {
   auth: PageProps['auth'] | { user: null };
 }
-
-const FEATURES = [
-  {
-    title: 'Quick Capture Natural',
-    description:
-      'Ketik "review desain besok jam 3 !tinggi #kerja" dan tugas langsung terbentuk lengkap.',
-    surface: 'lime' as const,
-    icon: Zap,
-  },
-  {
-    title: 'Halaman Hari Ini',
-    description:
-      'Sapaan hangat, strip kalender mingguan, dan daftar terfokus agar kamu tahu harus mulai dari mana.',
-    surface: 'brand' as const,
-    icon: CalendarCheck,
-  },
-  {
-    title: 'Kanban & List Proyek',
-    description:
-      'Atur proyek dengan papan Kanban drag-and-drop atau tampilan daftar, lengkap dengan warna tema sendiri.',
-    surface: 'blush' as const,
-    icon: Layers,
-  },
-  {
-    title: 'Offline-First PWA',
-    description:
-      'Catat dan selesaikan tugas meski tanpa sinyal. Data otomatis tersinkron saat kembali online.',
-    surface: 'sky' as const,
-    icon: WifiOff,
-  },
-  {
-    title: 'Mode Fokus',
-    description:
-      'Timer ring tenang 25 atau 50 menit untuk satu tugas pada satu waktu, tanpa gangguan.',
-    surface: 'butter' as const,
-    icon: Timer,
-  },
-  {
-    title: 'Streak & Rekap Ramah',
-    description:
-      'Rayakan progres harian dengan streak yang manusiawi — lengkap dengan 1 hari istirahat per minggu.',
-    surface: 'sage' as const,
-    icon: Sparkles,
-  },
-];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -79,20 +23,30 @@ const jsonLd = {
     priceCurrency: 'IDR',
   },
   description:
-    'Aplikasi manajemen tugas pribadi yang hangat, cepat, offline-first, dan gratis sepenuhnya.',
+    'Aplikasi manajemen tugas pribadi yang hangat, cepat, mendukung quick capture bahasa Indonesia, dan gratis sepenuhnya.',
 };
+
+const FLOATING_PILLS = [
+  { label: 'Quick Capture', bg: 'bg-[#94A3FF]', rotate: '-rotate-6' },
+  { label: 'Kanban Drag & Drop', bg: 'bg-lime', rotate: 'rotate-3' },
+  { label: 'Hari Ini', bg: 'bg-blush', rotate: '-rotate-3' },
+  { label: 'Subtask', bg: 'bg-butter', rotate: 'rotate-6' },
+  { label: 'Inbox', bg: 'bg-sage', rotate: '-rotate-2' },
+  { label: 'Ekspor JSON & CSV', bg: 'bg-sky', rotate: 'rotate-2' },
+  { label: 'Demo Instan', bg: 'bg-peach', rotate: '-rotate-3' },
+];
 
 export default function Welcome({ auth }: WelcomeProps) {
   const reduced = useReducedMotion();
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <Head title="Taskara — Kerja tertata, hidup lebih ringan">
+      <Head title="Taskara: Kerja tertata, hidup lebih ringan">
         <meta
           name="description"
-          content="Taskara adalah aplikasi manajemen tugas pribadi yang hangat, cepat, mendukung quick capture bahasa Indonesia, Kanban, dan PWA offline-first. Gratis sepenuhnya."
+          content="Taskara adalah aplikasi manajemen tugas pribadi yang hangat, cepat, mendukung quick capture bahasa Indonesia, Kanban, dan gratis sepenuhnya."
         />
-        <meta property="og:title" content="Taskara — Kerja tertata, hidup lebih ringan" />
+        <meta property="og:title" content="Taskara: Kerja tertata, hidup lebih ringan" />
         <meta
           property="og:description"
           content="Catat tugas secepat kilat, fokus di halaman Hari Ini, dan kelola proyek tanpa iklan atau paywall."
@@ -133,153 +87,209 @@ export default function Welcome({ auth }: WelcomeProps) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1200px] space-y-16 px-4 pb-20 pt-4 md:space-y-24 md:px-8 md:pt-10">
-        {/* Hero */}
-        <section className="grid items-center gap-8 lg:grid-cols-12">
-          <motion.div
-            className="lg:col-span-6"
-            initial={reduced ? undefined : { opacity: 0, y: 18 }}
-            animate={reduced ? undefined : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-          >
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-butter px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#18181B] shadow-soft">
-              <Sparkles className="h-3.5 w-3.5" />
-              Gratis Sepenuhnya • Tanpa Iklan
-            </span>
-
-            <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-tight text-ink md:text-6xl">
-              <span className="font-medium">Kerja tertata, </span>
-              <span className="relative inline-block font-extrabold">
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 -z-0 h-4 rounded-full bg-lime md:h-5"
-                />
-                <span className="relative z-10">hidup lebih ringan.</span>
+      <main className="mx-auto max-w-[1200px] space-y-14 px-4 pb-20 pt-6 md:space-y-20 md:px-8 md:pt-10">
+        {/* Editorial Neo Hero with Inline Icon Blocks (Image 3 inspired) */}
+        <motion.section
+          className="mx-auto max-w-4xl text-center"
+          initial={reduced ? undefined : { opacity: 0, y: 16 }}
+          animate={reduced ? undefined : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <h1 className="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl">
+            <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <span>Atur</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 items-center gap-2 rounded-2xl border-2 border-[#18181B] bg-[#94A3FF] px-3.5 shadow-hard-sm sm:h-14"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M19.1 4.9l-3.5 3.5M8.4 15.6l-3.5 3.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                </svg>
+                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
+                  <circle cx="8" cy="8" r="4" />
+                  <circle cx="16" cy="8" r="4" />
+                  <circle cx="8" cy="16" r="4" />
+                  <circle cx="16" cy="16" r="4" />
+                </svg>
               </span>
-            </h1>
+              <span>harimu,</span>
+            </span>
+            <br />
+            <span className="mt-2 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#18181B] bg-sage shadow-hard-sm sm:h-14 sm:w-14"
+              >
+                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
+                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                </svg>
+              </span>
+              <span>kerja</span>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-11 w-16 items-center justify-center rounded-2xl border-2 border-[#18181B] bg-butter shadow-hard-sm sm:h-14 sm:w-20"
+              >
+                <span className="h-5 w-5 rounded-full border-4 border-[#18181B]" />
+              </span>
+              <span>lebih ringan.</span>
+            </span>
+          </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
-              Aplikasi manajemen tugas pribadi yang colorful, cepat, dan menyenangkan dipakai setiap hari. Catat tugas dalam 5 detik, tahu apa yang penting hari ini, dan tetap jalan tanpa internet.
-            </p>
+          <p className="mx-auto mt-5 max-w-xl text-base text-ink-soft md:text-lg">
+            Catat tugas dengan bahasa natural Indonesia, fokus di halaman Hari Ini, dan kelola proyek dengan Kanban. Gratis tanpa iklan.
+          </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href={auth.user ? route('dashboard') : route('register')}>
-                <PillButton size="lg">
-                  {auth.user ? 'Lanjut ke Hari Ini' : 'Mulai Gratis'}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <Link href={auth.user ? route('dashboard') : route('register')}>
+              <PillButton size="lg">
+                {auth.user ? 'Buka Aplikasi' : 'Mulai Gratis'}
+              </PillButton>
+            </Link>
+            {!auth.user ? (
+              <Link href={route('demo.store')} method="post" as="button">
+                <PillButton variant="lime" size="lg">
+                  Coba Demo Instan
                 </PillButton>
               </Link>
-              {!auth.user ? (
-                <Link href={route('demo.store')} method="post" as="button">
-                  <PillButton variant="lime" size="lg">
-                    Coba Demo Instan
-                  </PillButton>
-                </Link>
-              ) : null}
-              <a
-                href="#playground"
-                className="px-2 py-2 text-sm font-semibold text-ink-soft hover:text-ink hover:underline"
-              >
-                Lihat Playground
-              </a>
-            </div>
-          </motion.div>
+            ) : null}
+            <a
+              href="#playground"
+              className="px-3 py-2 text-sm font-semibold text-ink-soft hover:text-ink hover:underline"
+            >
+              Lihat Playground
+            </a>
+          </div>
+        </motion.section>
 
-          {/* Vibrant Cobalt & Lime Hero Card (Image 1 inspired) */}
-          <motion.div
-            className="lg:col-span-6"
-            initial={reduced ? undefined : { opacity: 0, scale: 0.97 }}
-            animate={reduced ? undefined : { opacity: 1, scale: 1 }}
-            transition={{ duration: 0.45, delay: 0.1 }}
-          >
-            <div className="relative overflow-hidden rounded-[32px] bg-cobalt p-6 text-white shadow-hard-lg md:p-8">
-              <FloralDoodle className="absolute -right-6 -top-6 opacity-85" color="#94A3FF" />
-              <FloralDoodle className="absolute -left-8 bottom-16 opacity-90" color="#C5F16D" />
+        {/* Asymmetric Bento Grid (Image 3 inspired, non-monotonous) */}
+        <section aria-labelledby="fitur-heading" className="space-y-4">
+          <h2 id="fitur-heading" className="sr-only">
+            Fitur Utama Taskara
+          </h2>
 
-              <div className="relative z-10 space-y-5">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
-                    Hari Ini
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-butter px-3 py-1 text-xs font-bold text-[#18181B]">
-                    <Flame className="h-3.5 w-3.5" />
-                    5 hari streak
-                  </span>
-                </div>
-
-                {/* Floating colorful pills like Image 1 */}
-                <div className="flex flex-wrap items-center gap-2.5 py-2">
-                  <span className="-rotate-3 rounded-full bg-butter px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
-                    target
-                  </span>
-                  <span className="rotate-2 rounded-full bg-blush px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
-                    tugas
-                  </span>
-                  <span className="-rotate-2 rounded-full bg-sage px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
-                    rencana
-                  </span>
-                </div>
-
-                {/* Lime card inside Hero */}
-                <div className="flex items-center justify-between gap-4 rounded-3xl bg-lime p-4 text-[#18181B] shadow-hard-sm">
-                  <div className="space-y-2">
-                    <p className="font-display text-xl font-extrabold leading-tight">
-                      Tetap fokus pada tugasmu!
-                    </p>
-                    <div className="flex items-center gap-2 text-xs font-semibold">
-                      <CheckCircle2 className="h-4 w-4 text-[#18181B]" />
-                      <span>3 dari 4 tugas hari ini selesai</span>
-                    </div>
-                  </div>
-                  <CloverBuddy className="h-24 w-24 shrink-0" />
-                </div>
+          {/* Row 1: 4 Colorful Cards with Varied Watermarks */}
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <BentoCard
+              surface="peach"
+              elevation="hard"
+              padding="md"
+              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
+            >
+              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+                Quick Capture
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                  Ketik natural, langsung jadi tugas
+                </h3>
+                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                  &ldquo;review desain besok jam 3 !tinggi #kerja&rdquo;
+                </p>
               </div>
-            </div>
-          </motion.div>
-        </section>
+            </BentoCard>
 
-        {/* Bento Feature Showcase */}
-        <section aria-labelledby="fitur-heading" className="space-y-6">
-          <div className="max-w-2xl">
-            <h2 id="fitur-heading" className="font-display text-2xl font-bold text-ink md:text-4xl">
-              Sedikit fitur, tapi semuanya terasa pas.
-            </h2>
-            <p className="mt-2 text-sm text-ink-muted md:text-base">
-              Dirancang agar tidak membuatmu kewalahan saat membuka daftar tugas.
-            </p>
+            <BentoCard
+              surface="cobalt"
+              elevation="hard"
+              padding="md"
+              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
+            >
+              <FloralDoodle className="absolute -bottom-6 -right-6 opacity-35" color="#C5F16D" />
+              <span className="w-fit rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
+                Prinsip Kami
+              </span>
+              <div className="relative z-10">
+                <p className="font-display text-3xl font-extrabold text-lime">
+                  100% Gratis
+                </p>
+                <p className="mt-1.5 text-xs font-medium text-white/85">
+                  Tanpa paket berbayar, tanpa iklan, datamu milikmu.
+                </p>
+              </div>
+            </BentoCard>
+
+            <BentoCard
+              surface="butter"
+              elevation="hard"
+              padding="md"
+              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
+            >
+              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+                Hari Ini
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                  Tahu apa yang penting hari ini
+                </h3>
+                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                  Strip kalender mingguan, tugas terlambat, dan progres harian.
+                </p>
+              </div>
+            </BentoCard>
+
+            <BentoCard
+              surface="sage"
+              elevation="hard"
+              padding="md"
+              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
+            >
+              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+                Kanban & List
+              </span>
+              <div>
+                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                  Papan proyek berwarna
+                </h3>
+                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                  Seret kartu antar kolom dengan mulus di desktop maupun mobile.
+                </p>
+              </div>
+            </BentoCard>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature, idx) => {
-              const Icon = feature.icon;
-              return (
-                <motion.div
-                  key={feature.title}
-                  initial={reduced ? undefined : { opacity: 0, y: 14 }}
-                  whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
-                >
-                  <BentoCard
-                    surface={feature.surface}
-                    elevation="hard"
-                    padding="md"
-                    className="flex h-full flex-col justify-between gap-4 hover:-translate-y-1"
+          {/* Row 2: Asymmetric 5/7 Split (Image 3 bottom row) */}
+          <div className="grid gap-4 lg:grid-cols-12">
+            <BentoCard
+              surface="lime"
+              elevation="hard"
+              padding="lg"
+              className="flex items-center justify-between gap-4 lg:col-span-5"
+            >
+              <div className="space-y-2">
+                <h3 className="font-display text-2xl font-extrabold leading-tight text-[#18181B]">
+                  Hangat, cepat, dan nyaman dipakai setiap hari
+                </h3>
+                <p className="text-sm font-medium text-[#18181B]/80">
+                  Ekspor seluruh datamu ke JSON atau CSV kapan saja.
+                </p>
+              </div>
+              <CloverBuddy className="h-24 w-24 shrink-0" />
+            </BentoCard>
+
+            <div className="flex flex-col justify-between gap-5 rounded-card border-2 border-[#18181B] bg-[#18181B] p-6 text-white shadow-hard lg:col-span-7">
+              <div className="flex items-center justify-between gap-4">
+                <h3 className="font-display text-xl font-bold">
+                  Semua alat inti dalam satu tempat
+                </h3>
+                <Link href={route('register')} className="shrink-0">
+                  <PillButton variant="lime" size="sm">
+                    Coba Sekarang
+                  </PillButton>
+                </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                {FLOATING_PILLS.map((pill) => (
+                  <span
+                    key={pill.label}
+                    className={`rounded-full px-4 py-1.5 font-display text-xs font-extrabold text-[#18181B] ${pill.bg} ${pill.rotate}`}
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/90 text-[#18181B] shadow-soft">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-[#18181B]">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#18181B]/80">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </BentoCard>
-                </motion.div>
-              );
-            })}
+                    {pill.label}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -296,34 +306,6 @@ export default function Welcome({ auth }: WelcomeProps) {
 
           <MiniPlayground />
         </section>
-
-        {/* Gratis Section */}
-        <section aria-labelledby="gratis-heading">
-          <BentoCard surface="default" elevation="hardLg" padding="lg">
-            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-              <div className="max-w-xl space-y-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-bold text-[#18181B]">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Komitmen Kami
-                </span>
-                <h2 id="gratis-heading" className="font-display text-2xl font-bold text-ink md:text-3xl">
-                  Gratis. Tanpa iklan. Datamu milikmu.
-                </h2>
-                <p className="text-sm leading-relaxed text-ink-soft md:text-base">
-                  Tidak ada paket Pro yang mengunci fitur dasar, tidak ada iklan pelacak, dan kamu bisa mengekspor atau menghapus seluruh datamu kapan saja.
-                </p>
-              </div>
-
-              <div className="shrink-0">
-                <Link href={auth.user ? route('dashboard') : route('register')}>
-                  <PillButton size="lg">
-                    {auth.user ? 'Buka Taskara' : 'Buat Akun Gratis'}
-                  </PillButton>
-                </Link>
-              </div>
-            </div>
-          </BentoCard>
-        </section>
       </main>
 
       {/* Footer */}
@@ -331,7 +313,7 @@ export default function Welcome({ auth }: WelcomeProps) {
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center md:px-8">
           <div className="flex items-center gap-3">
             <TaskaraLogo compact />
-            <span>• Kerja tertata, hidup lebih ringan.</span>
+            <span>Taskara: Kerja tertata, hidup lebih ringan.</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 font-medium">

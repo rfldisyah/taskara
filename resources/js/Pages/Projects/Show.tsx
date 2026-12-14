@@ -66,9 +66,9 @@ function KanbanCard({ task, onOpen, onToggle, isOverlay = false }: KanbanCardPro
       ref={setNodeRef}
       style={style}
       className={cn(
-        'group rounded-task border-[1.5px] border-line bg-surface p-3 transition-shadow hover:border-ink/60',
+        'group rounded-task border border-line bg-surface p-3.5 shadow-soft transition-all hover:-translate-y-0.5 hover:border-ink/30',
         isDragging && 'opacity-40',
-        isOverlay && 'border-2 border-ink shadow-hard rotate-1',
+        isOverlay && 'border-2 border-cobalt shadow-hard-lg rotate-1',
         isCompleted && 'opacity-70',
       )}
     >
@@ -174,16 +174,22 @@ function KanbanColumn({
     <div
       ref={setNodeRef}
       className={cn(
-        'flex w-72 shrink-0 flex-col rounded-card border-2 p-3 transition-colors md:w-80',
-        isOver ? 'border-ink bg-brand-tint' : 'border-line bg-canvas-sunken/80',
+        'flex w-72 shrink-0 flex-col rounded-card border p-3.5 transition-colors md:w-80',
+        isOver ? 'border-cobalt bg-brand-tint' : 'border-line bg-canvas-sunken/90',
       )}
     >
       <div className="mb-3 flex items-center justify-between gap-2 px-1">
         <div className="flex items-center gap-2">
           <span
             className={cn(
-              'rounded-full border border-ink px-3 py-0.5 text-xs font-bold text-ink',
-              column.is_done_column ? 'bg-sage' : 'bg-surface',
+              'rounded-full px-3.5 py-1 font-display text-xs font-bold text-[#18181B]',
+              column.is_done_column
+                ? 'bg-lime'
+                : column.name.toLowerCase().includes('progress')
+                  ? 'bg-brand-soft'
+                  : column.name.toLowerCase().includes('review')
+                    ? 'bg-blush'
+                    : 'bg-surface shadow-soft',
             )}
           >
             {column.name}
@@ -394,8 +400,8 @@ export default function ProjectShow({ project, columns, tasks }: ProjectShowProp
                   Semua Proyek
                 </Link>
                 <div className="flex items-center gap-3">
-                  <span className="text-3xl">{project.icon ?? '📁'}</span>
-                  <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">
+                  <span className={cn('h-4 w-4 rounded-full border border-[#18181B]', headerTheme.dot)} />
+                  <h1 className="font-display text-2xl font-bold text-[#18181B] md:text-3xl">
                     {project.name}
                   </h1>
                 </div>

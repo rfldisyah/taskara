@@ -1,8 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
-import { useState, type FormEvent } from 'react';
-import { SocialAuthButtons } from '@/Components/auth/SocialAuthButtons';
+import type { FormEvent } from 'react';
 import { MoimoiSquad } from '@/Components/illustrations/KaraBuddies';
-import { BentoCard } from '@/Components/ui/BentoCard';
 import { Input } from '@/Components/ui/Input';
 import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
@@ -13,8 +11,6 @@ interface LoginProps {
 }
 
 export default function Login({ status, canResetPassword }: LoginProps) {
-  const [showEmailForm, setShowEmailForm] = useState(true);
-
   const { data, setData, post, processing, errors, reset } = useForm({
     email: '',
     password: '',
@@ -29,101 +25,99 @@ export default function Login({ status, canResetPassword }: LoginProps) {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-8">
+    <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
       <Head title="Masuk" />
 
-      <div className="w-full max-w-md space-y-5">
-        <div className="text-center">
-          <Link href="/" className="inline-block">
-            <TaskaraLogo className="text-4xl" />
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-[32px] border border-line bg-surface shadow-hard-lg md:grid-cols-12">
+        {/* Left Panel: Cartoon & Hello Animation */}
+        <div className="flex flex-col justify-between bg-gradient-to-br from-[#EEF0FF] via-[#F4F2FF] to-[#FFF9EB] p-6 md:col-span-6 md:p-8">
+          <Link href="/" className="inline-block w-fit">
+            <TaskaraLogo />
           </Link>
+
+          <div className="my-6">
+            <MoimoiSquad className="h-48 sm:h-56" />
+          </div>
+
+          <div className="space-y-1">
+            <p className="font-display text-xl font-bold text-[#18181B]">
+              Kerja tertata, hidup lebih ringan.
+            </p>
+            <p className="text-sm text-[#3F3F46]">
+              Masuk untuk melanjutkan jadwal dan proyekmu hari ini.
+            </p>
+          </div>
         </div>
 
-        <BentoCard surface="default" elevation="hardLg" padding="md" className="space-y-5">
-          <MoimoiSquad />
-
-          <div className="text-center">
+        {/* Right Panel: Manual Sign In Form */}
+        <div className="flex flex-col justify-center p-6 md:col-span-6 md:p-10">
+          <div className="mb-6">
             <h1 className="font-display text-2xl font-bold text-ink">
-              Masuk untuk mulai
+              Masuk ke Taskara
             </h1>
             <p className="mt-1 text-sm text-ink-muted">
-              Kerja tertata, hidup lebih ringan.
+              Masukkan email dan kata sandi akunmu.
             </p>
           </div>
 
           {status ? (
-            <div className="rounded-2xl border border-brand-strong/30 bg-brand-tint px-4 py-3 text-sm font-medium text-brand-ink">
+            <div className="mb-4 rounded-2xl border border-brand-strong/30 bg-brand-tint px-4 py-3 text-sm font-medium text-brand-ink">
               {status}
             </div>
           ) : null}
 
-          <SocialAuthButtons />
+          <form onSubmit={submit} className="space-y-4">
+            <Input
+              label="Email"
+              type="email"
+              name="email"
+              value={data.email}
+              autoComplete="username"
+              autoFocus
+              placeholder="nama@email.com"
+              onChange={(e) => setData('email', e.target.value)}
+              error={errors.email}
+            />
 
-          <div className="relative flex items-center py-1">
-            <div className="flex-grow border-t border-line" />
-            <button
-              type="button"
-              onClick={() => setShowEmailForm((v) => !v)}
-              className="mx-3 cursor-pointer text-xs font-semibold uppercase tracking-wider text-ink-muted hover:text-ink"
-            >
-              atau dengan email
-            </button>
-            <div className="flex-grow border-t border-line" />
-          </div>
+            <Input
+              label="Kata Sandi"
+              type="password"
+              name="password"
+              value={data.password}
+              autoComplete="current-password"
+              placeholder="••••••••"
+              onChange={(e) => setData('password', e.target.value)}
+              error={errors.password}
+            />
 
-          {showEmailForm ? (
-            <form onSubmit={submit} className="space-y-3.5">
-              <Input
-                label="Email"
-                type="email"
-                name="email"
-                value={data.email}
-                autoComplete="username"
-                placeholder="nama@email.com"
-                onChange={(e) => setData('email', e.target.value)}
-                error={errors.email}
-              />
+            <div className="flex items-center justify-between pt-1">
+              <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
+                <input
+                  type="checkbox"
+                  name="remember"
+                  checked={data.remember}
+                  onChange={(e) => setData('remember', e.target.checked)}
+                  className="h-4 w-4 rounded border border-line accent-cobalt"
+                />
+                Ingat saya
+              </label>
 
-              <Input
-                label="Kata Sandi"
-                type="password"
-                name="password"
-                value={data.password}
-                autoComplete="current-password"
-                placeholder="••••••••"
-                onChange={(e) => setData('password', e.target.value)}
-                error={errors.password}
-              />
+              {canResetPassword ? (
+                <Link
+                  href={route('password.request')}
+                  className="text-sm font-medium text-brand-strong hover:underline"
+                >
+                  Lupa kata sandi?
+                </Link>
+              ) : null}
+            </div>
 
-              <div className="flex items-center justify-between pt-1">
-                <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-soft">
-                  <input
-                    type="checkbox"
-                    name="remember"
-                    checked={data.remember}
-                    onChange={(e) => setData('remember', e.target.checked)}
-                    className="h-4 w-4 rounded border border-line accent-cobalt"
-                  />
-                  Ingat saya
-                </label>
+            <PillButton type="submit" className="w-full" disabled={processing}>
+              {processing ? 'Memproses...' : 'Masuk'}
+            </PillButton>
+          </form>
 
-                {canResetPassword ? (
-                  <Link
-                    href={route('password.request')}
-                    className="text-sm font-medium text-brand-strong hover:underline"
-                  >
-                    Lupa kata sandi?
-                  </Link>
-                ) : null}
-              </div>
-
-              <PillButton type="submit" className="w-full" disabled={processing}>
-                {processing ? 'Memproses...' : 'Masuk dengan Email'}
-              </PillButton>
-            </form>
-          ) : null}
-
-          <div className="space-y-3 border-t border-line pt-4 text-center">
+          <div className="mt-6 space-y-3 border-t border-line pt-5 text-center">
             <Link href={route('demo.store')} method="post" as="button" className="w-full">
               <PillButton variant="lime" className="w-full">
                 Coba Demo Instan (Tanpa Daftar)
@@ -139,8 +133,8 @@ export default function Login({ status, canResetPassword }: LoginProps) {
               </Link>
             </p>
           </div>
-        </BentoCard>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

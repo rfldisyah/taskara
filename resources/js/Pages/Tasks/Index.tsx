@@ -149,7 +149,6 @@ export default function TasksIndex({ tasks, filters }: TasksIndexProps) {
                 <option value="inbox">Inbox (Tanpa Proyek)</option>
                 {projects.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.icon ? `${p.icon} ` : ''}
                     {p.name}
                   </option>
                 ))}

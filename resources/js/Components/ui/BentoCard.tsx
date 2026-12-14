@@ -2,20 +2,20 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-const bentoCardVariants = cva('rounded-card transition-all duration-200', {
+const bentoCardVariants = cva('rounded-card transition-all duration-150', {
   variants: {
     surface: {
-      default: 'bg-surface border border-line',
-      subtle: 'bg-surface border border-line/80',
-      sunken: 'bg-canvas-sunken border border-line/80',
-      brand: 'bg-brand-soft border border-brand-strong/20',
-      cobalt: 'bg-cobalt text-white border border-cobalt',
-      lime: 'bg-lime text-[#18181B] border border-lime-edge/40',
-      butter: 'bg-butter text-[#18181B] border border-butter-edge/40',
-      sage: 'bg-sage text-[#18181B] border border-sage-edge/30',
-      peach: 'bg-peach text-[#18181B] border border-peach-edge/30',
-      blush: 'bg-blush text-[#18181B] border border-blush-edge/30',
-      sky: 'bg-sky text-[#18181B] border border-sky-edge/30',
+      default: 'bg-surface border-2 border-[#18181B]',
+      subtle: 'bg-surface border border-line',
+      sunken: 'bg-canvas-sunken border border-line',
+      brand: 'bg-brand-soft border-2 border-[#18181B]',
+      cobalt: 'bg-cobalt text-white border-2 border-[#18181B]',
+      lime: 'bg-lime text-[#18181B] border-2 border-[#18181B]',
+      butter: 'bg-butter text-[#18181B] border-2 border-[#18181B]',
+      sage: 'bg-sage text-[#18181B] border-2 border-[#18181B]',
+      peach: 'bg-peach text-[#18181B] border-2 border-[#18181B]',
+      blush: 'bg-blush text-[#18181B] border-2 border-[#18181B]',
+      sky: 'bg-sky text-[#18181B] border-2 border-[#18181B]',
     },
     elevation: {
       none: '',

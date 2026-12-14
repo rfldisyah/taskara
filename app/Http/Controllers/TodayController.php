@@ -70,8 +70,20 @@ class TodayController extends Controller
 
         $projects = $user->projects()
             ->whereNull('archived_at')
+            ->withCount([
+                'tasks',
+                'tasks as completed_tasks_count' => fn ($query) => $query->whereNotNull('completed_at'),
+            ])
             ->orderBy('position')
             ->get(['id', 'name', 'icon', 'color_theme']);
+
+        $recentProjects = $projects->take(2)->map(fn ($p) => [
+            'id' => $p->id,
+            'name' => $p->name,
+            'color_theme' => $p->color_theme->value,
+            'tasks_count' => $p->tasks_count,
+            'completed_tasks_count' => $p->completed_tasks_count,
+        ])->values();
 
         return Inertia::render('Today/Index', [
             'selectedDate' => $selectedLocal->toDateString(),
@@ -80,6 +92,7 @@ class TodayController extends Controller
             'weekTaskDates' => $weekTaskDates,
             'dayTasks' => $dayTasks->map(fn (Task $task) => TaskController::serializeTask($task, $timezone))->values(),
             'overdueTasks' => $overdueTasks->map(fn (Task $task) => TaskController::serializeTask($task, $timezone))->values(),
+            'recentProjects' => $recentProjects,
             'projects' => $projects->map(fn ($p) => [
                 'id' => $p->id,
                 'name' => $p->name,

@@ -3,35 +3,48 @@ import { cn } from '@/lib/cn';
 interface TaskaraLogoProps {
   className?: string;
   compact?: boolean;
+  inverted?: boolean;
 }
 
-export function TaskaraLogo({ className, compact = false }: TaskaraLogoProps) {
+export function TaskaraLogo({
+  className,
+  compact = false,
+  inverted = false,
+}: TaskaraLogoProps) {
+  const strokeColor = inverted ? '#FFFFFF' : 'currentColor';
+
   return (
     <span
       className={cn(
-        'inline-flex items-baseline font-logo tracking-normal text-ink select-none',
-        compact ? 'text-[14px]' : 'text-[28px]',
+        'inline-flex items-center gap-2 font-display tracking-tight select-none',
+        inverted ? 'text-white' : 'text-ink',
+        compact ? 'text-[14px]' : 'text-[26px]',
         className,
       )}
     >
-      <span className="font-medium">Task</span>
-      <span className="relative font-bold">
-        <span
-          aria-hidden="true"
-          className={cn(
-            'absolute inset-x-0 bottom-0.5 -z-0 rounded-full bg-brand',
-            compact ? 'h-1.5' : 'h-2.5',
-          )}
-        />
-        <span className="relative z-10">ara</span>
-      </span>
-      <span
+      {/* Simple 6-petal asterisk mark inspired by linken */}
+      <svg
+        viewBox="0 0 32 32"
+        className={cn('shrink-0', compact ? 'h-5 w-5' : 'h-7 w-7')}
+        fill="none"
         aria-hidden="true"
-        className={cn(
-          'ml-0.5 inline-block rounded-full border border-ink bg-butter',
-          compact ? 'h-1.5 w-1.5' : 'h-2 w-2',
-        )}
-      />
+      >
+        {[0, 60, 120, 180, 240, 300].map((angle) => (
+          <ellipse
+            key={angle}
+            cx="16"
+            cy="7.5"
+            rx="2.3"
+            ry="5.5"
+            fill={strokeColor}
+            transform={`rotate(${angle} 16 16)`}
+          />
+        ))}
+      </svg>
+
+      {!compact ? (
+        <span className="font-bold lowercase leading-none">taskara</span>
+      ) : null}
     </span>
   );
 }

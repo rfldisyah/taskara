@@ -66,7 +66,7 @@ class ProjectController extends Controller
             'user_id' => $user->id,
             'name' => trim($validated['name']),
             'description' => $validated['description'] ?? null,
-            'icon' => $validated['icon'] ?? '📁',
+            'icon' => $validated['icon'] ?? null,
             'color_theme' => ProjectTheme::from($validated['color_theme'] ?? 'periwinkle'),
             'position' => 'a'.$user->projects()->count(),
         ]);
