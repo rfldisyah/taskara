@@ -153,8 +153,8 @@ function DraggableTaskCard({
 
         <p
           className={cn(
-            'flex-1 text-sm font-bold text-[#18181B]',
-            task.status === 'done' && 'line-through text-[#18181B]/55',
+            'flex-1 text-sm font-semibold text-[#22252C]',
+            task.status === 'done' && 'line-through text-[#22252C]/55',
           )}
         >
           {task.title}

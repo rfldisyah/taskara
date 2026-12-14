@@ -95,7 +95,7 @@ export default function Welcome({ auth }: WelcomeProps) {
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <h1 className="font-display text-4xl font-extrabold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl">
             <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <span>Atur</span>
               <span
@@ -180,10 +180,10 @@ export default function Welcome({ auth }: WelcomeProps) {
                 Quick Capture
               </span>
               <div>
-                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
                   Ketik natural, langsung jadi tugas
                 </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
                   &ldquo;review desain besok jam 3 !tinggi #kerja&rdquo;
                 </p>
               </div>
@@ -200,7 +200,7 @@ export default function Welcome({ auth }: WelcomeProps) {
                 Prinsip Kami
               </span>
               <div className="relative z-10">
-                <p className="font-display text-3xl font-extrabold text-lime">
+                <p className="font-display text-3xl font-bold text-lime">
                   100% Gratis
                 </p>
                 <p className="mt-1.5 text-xs font-medium text-white/85">
@@ -215,14 +215,14 @@ export default function Welcome({ auth }: WelcomeProps) {
               padding="md"
               className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
             >
-              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#22252C]">
                 Hari Ini
               </span>
               <div>
-                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
                   Tahu apa yang penting hari ini
                 </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
                   Strip kalender mingguan, tugas terlambat, dan progres harian.
                 </p>
               </div>
@@ -234,14 +234,14 @@ export default function Welcome({ auth }: WelcomeProps) {
               padding="md"
               className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
             >
-              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
+              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#22252C]">
                 Kanban & List
               </span>
               <div>
-                <h3 className="font-display text-xl font-extrabold leading-snug text-[#18181B]">
+                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
                   Papan proyek berwarna
                 </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#18181B]/75">
+                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
                   Seret kartu antar kolom dengan mulus di desktop maupun mobile.
                 </p>
               </div>
@@ -257,19 +257,19 @@ export default function Welcome({ auth }: WelcomeProps) {
               className="flex items-center justify-between gap-4 lg:col-span-5"
             >
               <div className="space-y-2">
-                <h3 className="font-display text-2xl font-extrabold leading-tight text-[#18181B]">
+                <h3 className="font-display text-2xl font-bold leading-tight text-[#22252C]">
                   Hangat, cepat, dan nyaman dipakai setiap hari
                 </h3>
-                <p className="text-sm font-medium text-[#18181B]/80">
+                <p className="text-sm font-medium text-[#22252C]/80">
                   Ekspor seluruh datamu ke JSON atau CSV kapan saja.
                 </p>
               </div>
               <CloverBuddy className="h-24 w-24 shrink-0" />
             </BentoCard>
 
-            <div className="flex flex-col justify-between gap-5 rounded-card border-2 border-[#18181B] bg-[#18181B] p-6 text-white shadow-hard lg:col-span-7">
+            <div className="flex flex-col justify-between gap-5 rounded-card border-2 border-[#18181B] bg-[#22252C] p-6 text-white shadow-hard lg:col-span-7">
               <div className="flex items-center justify-between gap-4">
-                <h3 className="font-display text-xl font-bold">
+                <h3 className="font-display text-xl font-semibold">
                   Semua alat inti dalam satu tempat
                 </h3>
                 <Link href={route('register')} className="shrink-0">
@@ -283,7 +283,7 @@ export default function Welcome({ auth }: WelcomeProps) {
                 {FLOATING_PILLS.map((pill) => (
                   <span
                     key={pill.label}
-                    className={`rounded-full px-4 py-1.5 font-display text-xs font-extrabold text-[#18181B] ${pill.bg} ${pill.rotate}`}
+                    className={`rounded-full px-4 py-1.5 font-display text-xs font-bold text-[#22252C] ${pill.bg} ${pill.rotate}`}
                   >
                     {pill.label}
                   </span>
@@ -308,24 +308,33 @@ export default function Welcome({ auth }: WelcomeProps) {
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-line bg-surface/60">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center md:px-8">
-          <div className="flex items-center gap-3">
-            <TaskaraLogo compact />
-            <span>Taskara: Kerja tertata, hidup lebih ringan.</span>
+      {/* Clean Unboxed Footer */}
+      <footer className="border-t border-line">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="space-y-1.5">
+              <TaskaraLogo />
+              <p className="text-sm text-ink-muted">
+                Kerja tertata, hidup lebih ringan.
+              </p>
+            </div>
+
+            <nav aria-label="Tautan footer" className="flex flex-wrap items-center gap-6 text-sm font-medium text-ink-soft">
+              <Link href={route('about')} className="transition-colors hover:text-cobalt">
+                Tentang
+              </Link>
+              <Link href={route('privacy')} className="transition-colors hover:text-cobalt">
+                Kebijakan Privasi
+              </Link>
+              <Link href={route('terms')} className="transition-colors hover:text-cobalt">
+                Syarat Layanan
+              </Link>
+            </nav>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-medium">
-            <Link href={route('about')} className="hover:text-ink hover:underline">
-              Tentang
-            </Link>
-            <Link href={route('privacy')} className="hover:text-ink hover:underline">
-              Kebijakan Privasi
-            </Link>
-            <Link href={route('terms')} className="hover:text-ink hover:underline">
-              Syarat Layanan
-            </Link>
+          <div className="mt-8 flex flex-col items-start justify-between gap-2 border-t border-line/70 pt-6 text-xs text-ink-muted sm:flex-row sm:items-center">
+            <span>© {new Date().getFullYear()} Taskara. Gratis selamanya tanpa iklan.</span>
+            <span>Dibuat untuk kerja yang lebih tenang.</span>
           </div>
         </div>
       </footer>

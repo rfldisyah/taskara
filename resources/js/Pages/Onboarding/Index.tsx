@@ -86,18 +86,18 @@ export default function OnboardingIndex() {
           </div>
 
           <div className="relative z-10 my-8 space-y-5">
-            <h2 className="font-display text-3xl font-extrabold leading-tight">
+            <h2 className="font-display text-3xl font-bold leading-tight">
               Atur harimu dengan cara cerdas
             </h2>
 
             <div className="flex flex-wrap gap-2">
-              <span className="-rotate-3 rounded-full bg-butter px-4 py-1.5 font-display text-sm font-extrabold text-[#18181B]">
+              <span className="-rotate-3 rounded-full bg-butter px-4 py-1.5 font-display text-sm font-bold text-[#22252C]">
                 target
               </span>
-              <span className="rotate-2 rounded-full bg-blush px-4 py-1.5 font-display text-sm font-extrabold text-[#18181B]">
+              <span className="rotate-2 rounded-full bg-blush px-4 py-1.5 font-display text-sm font-bold text-[#22252C]">
                 tugas
               </span>
-              <span className="-rotate-2 rounded-full bg-lime px-4 py-1.5 font-display text-sm font-extrabold text-[#18181B]">
+              <span className="-rotate-2 rounded-full bg-lime px-4 py-1.5 font-display text-sm font-bold text-[#22252C]">
                 rencana
               </span>
             </div>
@@ -149,7 +149,7 @@ export default function OnboardingIndex() {
                     )}
                   >
                     <div>
-                      <p className="font-display text-xl font-extrabold tracking-tight text-[#18181B]">
+                      <p className="font-display text-xl font-bold tracking-tight text-[#22252C]">
                         {item.label}
                       </p>
                       <p className="mt-0.5 text-xs font-medium text-[#18181B]/70">

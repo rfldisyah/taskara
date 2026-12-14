@@ -194,7 +194,7 @@ export default function TodayIndex({
               <p className="text-sm font-medium text-[#18181B]/80">
                 Selamat datang kembali, {auth.user.name}
               </p>
-              <h1 className="font-display text-2xl font-extrabold tracking-tight text-[#18181B] sm:text-3xl">
+              <h1 className="font-display text-2xl font-bold tracking-tight text-[#22252C] sm:text-3xl">
                 Pengelola tugas harianmu
               </h1>
               <div className="pt-1">
@@ -219,19 +219,19 @@ export default function TodayIndex({
         <div className="grid grid-cols-3 gap-4 border-b border-line pb-5">
           <div>
             <p className="text-xs font-medium text-ink-muted">Tugas hari ini</p>
-            <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-ink">
               {dayTasks.length} tugas
             </p>
           </div>
           <div>
             <p className="text-xs font-medium text-ink-muted">Belum selesai</p>
-            <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-ink">
               {pendingCount}
             </p>
           </div>
           <div>
             <p className="text-xs font-medium text-ink-muted">Selesai</p>
-            <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-ink">
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-ink">
               {completedCount}
             </p>
           </div>
