@@ -100,7 +100,7 @@ class ProjectController extends Controller
             ->get(['id', 'name', 'position', 'is_done_column']);
 
         $tasks = $project->tasks()
-            ->with(['project:id,name,icon,color_theme', 'labels:id,name,color'])
+            ->with(['project:id,name,icon,color_theme', 'labels:id,name,color', 'subtasks'])
             ->orderBy('position')
             ->orderByDesc('created_at')
             ->get();

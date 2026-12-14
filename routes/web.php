@@ -2,12 +2,16 @@
 
 use App\Http\Controllers\ColumnController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\ExportController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\SubtaskController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TodayController;
+use App\Http\Controllers\TrashController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -98,12 +102,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/today', TodayController::class)->name('today.index');
     Route::get('/inbox', InboxController::class)->name('inbox.index');
 
+    Route::get('/tasks', [TaskController::class, 'index'])->name('tasks.index');
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::post('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
     Route::post('/tasks/{task}/move', [TaskController::class, 'move'])->name('tasks.move');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
     Route::post('/tasks/{taskId}/restore', [TaskController::class, 'restore'])->name('tasks.restore');
+
+    Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+    Route::delete('/tasks/{taskId}/force', [TrashController::class, 'forceDestroy'])->name('tasks.force-destroy');
+
+    Route::post('/tasks/{task}/subtasks', [SubtaskController::class, 'store'])->name('subtasks.store');
+    Route::post('/subtasks/{subtask}/toggle', [SubtaskController::class, 'toggle'])->name('subtasks.toggle');
+    Route::delete('/subtasks/{subtask}', [SubtaskController::class, 'destroy'])->name('subtasks.destroy');
+
+    Route::get('/export', ExportController::class)->name('export.download');
+    Route::post('/feedback', [FeedbackController::class, 'store'])->name('feedback.store');
 
     Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
     Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');

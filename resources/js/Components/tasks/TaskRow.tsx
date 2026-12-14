@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   CalendarClock,
   Check,
+  CheckSquare,
   ChevronDown,
   ChevronUp,
   Clock,
@@ -116,6 +117,13 @@ export function TaskRow({
                 @{label.name}
               </span>
             ))}
+
+            {task.subtasks && task.subtasks.length > 0 ? (
+              <span className="inline-flex items-center gap-1 rounded-full bg-canvas-sunken px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-soft">
+                <CheckSquare className="h-3 w-3" />
+                {task.subtasks.filter((s) => s.is_done).length}/{task.subtasks.length}
+              </span>
+            ) : null}
           </div>
         </div>
       </div>

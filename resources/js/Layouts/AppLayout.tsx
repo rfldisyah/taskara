@@ -127,15 +127,19 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
               );
             })}
 
-            <button
-              type="button"
-              onClick={openQuickCapture}
-              title="Cari / Quick Capture (Ctrl+K)"
-              aria-label="Quick Capture"
-              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-transparent text-ink-muted transition-all hover:bg-canvas-sunken hover:text-ink"
+            <Link
+              href={route('tasks.index')}
+              title="Cari & Filter Tugas"
+              aria-label="Cari Tugas"
+              className={cn(
+                'flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all',
+                currentUrl.startsWith('/tasks') || currentUrl.startsWith('/trash')
+                  ? 'border-ink bg-brand text-ink shadow-hard-sm'
+                  : 'border-transparent text-ink-muted hover:bg-canvas-sunken hover:text-ink',
+              )}
             >
               <Search className="h-5 w-5" />
-            </button>
+            </Link>
 
             {projects.length > 0 ? (
               <div className="mt-1 flex flex-col items-center gap-1.5 border-t border-line pt-2.5">

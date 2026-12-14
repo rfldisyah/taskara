@@ -7,6 +7,7 @@ use App\Enums\ProjectTheme;
 use App\Models\Column;
 use App\Models\Label;
 use App\Models\Project;
+use App\Models\Subtask;
 use App\Models\Task;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -14,9 +15,74 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class TaskController extends Controller
 {
+    public function index(Request $request): Response
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $timezone = $user->timezone ?: 'Asia/Jakarta';
+
+        $search = trim((string) $request->query('q', ''));
+        $priority = (string) $request->query('priority', '');
+        $projectId = (string) $request->query('project_id', '');
+        $status = (string) $request->query('status', 'pending');
+
+        $query = Task::query()
+            ->with(['project:id,name,icon,color_theme', 'labels:id,name,color', 'subtasks'])
+            ->where('user_id', $user->id);
+
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if (in_array($priority, ['low', 'medium', 'high', 'urgent'], true)) {
+            $priorityEnum = match ($priority) {
+                'low' => Priority::Low,
+                'high' => Priority::High,
+                'urgent' => Priority::Urgent,
+                default => Priority::Medium,
+            };
+            $query->where('priority', $priorityEnum->value);
+        }
+
+        if ($projectId === 'inbox') {
+            $query->whereNull('project_id');
+        } elseif ($projectId !== '') {
+            $query->where('project_id', $projectId);
+        }
+
+        if ($status === 'pending') {
+            $query->whereNull('completed_at');
+        } elseif ($status === 'completed') {
+            $query->whereNotNull('completed_at');
+        }
+
+        $tasks = $query
+            ->orderByRaw('completed_at IS NOT NULL')
+            ->orderByDesc('priority')
+            ->orderBy('due_at')
+            ->latest('created_at')
+            ->limit(100)
+            ->get();
+
+        return Inertia::render('Tasks/Index', [
+            'tasks' => $tasks->map(fn (Task $task) => self::serializeTask($task, $timezone))->values(),
+            'filters' => [
+                'q' => $search,
+                'priority' => $priority,
+                'project_id' => $projectId,
+                'status' => $status,
+            ],
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         /** @var User $user */
@@ -323,6 +389,14 @@ class TaskController extends Controller
                     'id' => $label->id,
                     'name' => $label->name,
                     'color' => $label->color->value,
+                ])->values()->all()
+                : [],
+            'subtasks' => $task->relationLoaded('subtasks')
+                ? $task->subtasks->map(fn (Subtask $subtask) => [
+                    'id' => $subtask->id,
+                    'title' => $subtask->title,
+                    'is_done' => $subtask->is_done,
+                    'position' => $subtask->position,
                 ])->values()->all()
                 : [],
         ];

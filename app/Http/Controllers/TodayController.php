@@ -34,7 +34,7 @@ class TodayController extends Controller
         $todayStartUtc = $nowLocal->startOfDay()->utc();
 
         $dayTasks = Task::query()
-            ->with(['project:id,name,icon,color_theme', 'labels:id,name,color'])
+            ->with(['project:id,name,icon,color_theme', 'labels:id,name,color', 'subtasks'])
             ->where('user_id', $user->id)
             ->whereBetween('due_at', [$dayStartUtc, $dayEndUtc])
             ->orderByRaw('completed_at IS NOT NULL')
@@ -45,7 +45,7 @@ class TodayController extends Controller
 
         $overdueTasks = $selectedLocal->isSameDay($nowLocal)
             ? Task::query()
-                ->with(['project:id,name,icon,color_theme', 'labels:id,name,color'])
+                ->with(['project:id,name,icon,color_theme', 'labels:id,name,color', 'subtasks'])
                 ->where('user_id', $user->id)
                 ->whereNull('completed_at')
                 ->whereNotNull('due_at')

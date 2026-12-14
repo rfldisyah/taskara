@@ -1,16 +1,27 @@
 import { Head, useForm, usePage } from '@inertiajs/react';
+import { Download, MessageSquareHeart } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { BentoCard } from '@/Components/ui/BentoCard';
 import { Input } from '@/Components/ui/Input';
 import { Modal } from '@/Components/ui/Modal';
 import { PillButton } from '@/Components/ui/PillButton';
 import AppLayout from '@/Layouts/AppLayout';
+import { cn } from '@/lib/cn';
+import type { ProjectTheme, ThemeMode } from '@/lib/tokens';
 import type { PageProps } from '@/types';
 
 interface ProfileEditProps {
   mustVerifyEmail: boolean;
   status?: string;
 }
+
+const ACCENTS: { id: ProjectTheme; label: string; bg: string }[] = [
+  { id: 'periwinkle', label: 'Periwinkle', bg: 'bg-[#A5B4FC]' },
+  { id: 'butter', label: 'Butter', bg: 'bg-[#FDE68A]' },
+  { id: 'sage', label: 'Sage', bg: 'bg-[#A7F3D0]' },
+  { id: 'peach', label: 'Peach', bg: 'bg-[#FED7AA]' },
+  { id: 'sky', label: 'Sky', bg: 'bg-[#BAE6FD]' },
+];
 
 export default function Edit({ status }: ProfileEditProps) {
   const { auth } = usePage<PageProps>().props;
@@ -19,6 +30,11 @@ export default function Edit({ status }: ProfileEditProps) {
   const profileForm = useForm({
     name: auth.user.name,
     email: auth.user.email,
+    timezone: auth.user.timezone || 'Asia/Jakarta',
+    week_starts_on: auth.user.week_starts_on ?? 1,
+    accent_color: auth.user.accent_color || 'periwinkle',
+    theme: auth.user.theme || 'light',
+    kara_enabled: auth.user.kara_enabled ?? true,
   });
 
   const passwordForm = useForm({
@@ -27,13 +43,37 @@ export default function Edit({ status }: ProfileEditProps) {
     password_confirmation: '',
   });
 
+  const feedbackForm = useForm({
+    category: 'idea',
+    message: '',
+  });
+
   const deleteForm = useForm({
     password: '',
   });
 
+  const applyVisualSettings = (accent: ProjectTheme, theme: ThemeMode) => {
+    document.documentElement.setAttribute('data-accent', accent);
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else if (
+      theme === 'system' &&
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    ) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+  };
+
   const submitProfile = (e: FormEvent) => {
     e.preventDefault();
-    profileForm.patch(route('profile.update'));
+    profileForm.patch(route('profile.update'), {
+      preserveScroll: true,
+      onSuccess: () => {
+        applyVisualSettings(profileForm.data.accent_color, profileForm.data.theme);
+      },
+    });
   };
 
   const submitPassword = (e: FormEvent) => {
@@ -41,6 +81,14 @@ export default function Edit({ status }: ProfileEditProps) {
     passwordForm.put(route('password.update'), {
       preserveScroll: true,
       onSuccess: () => passwordForm.reset(),
+    });
+  };
+
+  const submitFeedback = (e: FormEvent) => {
+    e.preventDefault();
+    feedbackForm.post(route('feedback.store'), {
+      preserveScroll: true,
+      onSuccess: () => feedbackForm.reset('message'),
     });
   };
 
@@ -54,22 +102,24 @@ export default function Edit({ status }: ProfileEditProps) {
 
   return (
     <AppLayout>
-      <Head title="Pengaturan Profil" />
+      <Head title="Pengaturan" />
 
       <div className="mx-auto max-w-2xl space-y-6">
         <header>
           <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">
-            Pengaturan Akun
+            Pengaturan
           </h1>
           <p className="mt-1 text-sm text-ink-muted">
-            Kelola profil, kata sandi, dan keamanan akunmu.
+            Sesuaikan profil, tampilan, zona waktu, dan kelola datamu.
           </p>
         </header>
 
         <BentoCard elevation="hard">
-          <h2 className="font-display text-xl font-bold text-ink">Informasi Profil</h2>
+          <h2 className="font-display text-xl font-bold text-ink">Profil & Preferensi</h2>
           {status === 'profile-updated' ? (
-            <p className="mt-2 text-sm font-medium text-brand-ink">Profil berhasil diperbarui.</p>
+            <p className="mt-2 text-sm font-medium text-brand-ink">
+              Pengaturan berhasil disimpan.
+            </p>
           ) : null}
 
           <form onSubmit={submitProfile} className="mt-4 space-y-4">
@@ -88,8 +138,154 @@ export default function Edit({ status }: ProfileEditProps) {
               onChange={(e) => profileForm.setData('email', e.target.value)}
               error={profileForm.errors.email}
             />
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <label htmlFor="timezone" className="block text-sm font-semibold text-ink">
+                  Zona Waktu
+                </label>
+                <select
+                  id="timezone"
+                  value={profileForm.data.timezone}
+                  onChange={(e) => profileForm.setData('timezone', e.target.value)}
+                  className="w-full rounded-[14px] border-2 border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="Asia/Jakarta">WIB (Asia/Jakarta)</option>
+                  <option value="Asia/Makassar">WITA (Asia/Makassar)</option>
+                  <option value="Asia/Jayapura">WIT (Asia/Jayapura)</option>
+                  <option value="UTC">UTC</option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="week_starts_on" className="block text-sm font-semibold text-ink">
+                  Awal Minggu
+                </label>
+                <select
+                  id="week_starts_on"
+                  value={profileForm.data.week_starts_on}
+                  onChange={(e) =>
+                    profileForm.setData('week_starts_on', Number(e.target.value))
+                  }
+                  className="w-full rounded-[14px] border-2 border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value={1}>Senin</option>
+                  <option value={0}>Minggu</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <span className="block text-sm font-semibold text-ink">Warna Aksen</span>
+              <div className="grid grid-cols-5 gap-2">
+                {ACCENTS.map((accent) => (
+                  <button
+                    key={accent.id}
+                    type="button"
+                    onClick={() => profileForm.setData('accent_color', accent.id)}
+                    className={cn(
+                      'flex cursor-pointer flex-col items-center gap-1 rounded-xl border-2 p-2',
+                      profileForm.data.accent_color === accent.id
+                        ? 'border-ink bg-canvas-sunken shadow-hard-sm'
+                        : 'border-line bg-surface',
+                    )}
+                  >
+                    <span className={cn('h-6 w-6 rounded-full border border-ink', accent.bg)} />
+                    <span className="text-[11px] font-semibold text-ink">{accent.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label htmlFor="theme_mode" className="block text-sm font-semibold text-ink">
+                Tema Tampilan
+              </label>
+              <select
+                id="theme_mode"
+                value={profileForm.data.theme}
+                onChange={(e) => profileForm.setData('theme', e.target.value as ThemeMode)}
+                className="w-full rounded-[14px] border-2 border-line bg-surface px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+              >
+                <option value="light">Terang (Warm Cream)</option>
+                <option value="dark">Gelap</option>
+                <option value="system">Ikuti Sistem</option>
+              </select>
+            </div>
+
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-ink">
+              <input
+                type="checkbox"
+                checked={profileForm.data.kara_enabled}
+                onChange={(e) => profileForm.setData('kara_enabled', e.target.checked)}
+                className="h-4 w-4 rounded border-2 border-ink"
+              />
+              Tampilkan Kara, maskot pendamping
+            </label>
+
             <PillButton type="submit" disabled={profileForm.processing}>
-              Simpan Perubahan
+              Simpan Pengaturan
+            </PillButton>
+          </form>
+        </BentoCard>
+
+        <BentoCard elevation="hard">
+          <h2 className="font-display text-xl font-bold text-ink">Ekspor Data</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            Unduh seluruh proyek dan tugasmu kapan saja dalam format JSON atau CSV.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href={route('export.download', { format: 'json' })}>
+              <PillButton variant="secondary" size="sm">
+                <Download className="h-4 w-4" />
+                Ekspor JSON
+              </PillButton>
+            </a>
+            <a href={route('export.download', { format: 'csv' })}>
+              <PillButton variant="secondary" size="sm">
+                <Download className="h-4 w-4" />
+                Ekspor CSV
+              </PillButton>
+            </a>
+          </div>
+        </BentoCard>
+
+        <BentoCard elevation="hard">
+          <div className="flex items-center gap-2">
+            <MessageSquareHeart className="h-5 w-5 text-brand-strong" />
+            <h2 className="font-display text-xl font-bold text-ink">Kirim Masukan</h2>
+          </div>
+          {status === 'feedback-sent' ? (
+            <p className="mt-2 text-sm font-medium text-brand-ink">
+              Terima kasih! Masukanmu sudah kami terima.
+            </p>
+          ) : null}
+          <form onSubmit={submitFeedback} className="mt-4 space-y-3">
+            <select
+              value={feedbackForm.data.category}
+              onChange={(e) => feedbackForm.setData('category', e.target.value)}
+              aria-label="Kategori masukan"
+              className="w-full rounded-[14px] border-2 border-line bg-surface px-3 py-2 text-sm font-medium text-ink focus:border-ink focus:outline-none"
+            >
+              <option value="idea">Ide Fitur</option>
+              <option value="bug">Laporan Bug</option>
+              <option value="other">Lainnya</option>
+            </select>
+            <textarea
+              rows={3}
+              value={feedbackForm.data.message}
+              onChange={(e) => feedbackForm.setData('message', e.target.value)}
+              placeholder="Ceritakan saran atau kendala yang kamu temui..."
+              required
+              className="w-full rounded-[14px] border-2 border-line bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+            />
+            {feedbackForm.errors.message ? (
+              <p className="text-xs font-medium text-[#B3261E]">
+                {feedbackForm.errors.message}
+              </p>
+            ) : null}
+            <PillButton type="submit" size="sm" disabled={feedbackForm.processing}>
+              Kirim Masukan
             </PillButton>
           </form>
         </BentoCard>

@@ -30,6 +30,13 @@ export interface LabelSummary {
   color: ProjectTheme;
 }
 
+export interface SubtaskData {
+  id: string;
+  title: string;
+  is_done: boolean;
+  position: string;
+}
+
 export interface TaskItemData {
   id: string;
   title: string;
@@ -44,6 +51,7 @@ export interface TaskItemData {
   column_id: string | null;
   project: ProjectSummary | null;
   labels?: LabelSummary[];
+  subtasks?: SubtaskData[];
 }
 
 export interface User {
