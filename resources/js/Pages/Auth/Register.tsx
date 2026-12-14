@@ -1,6 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
-import { MoimoiSquad } from '@/Components/illustrations/KaraBuddies';
+import { KaraRegisterScene } from '@/Components/illustrations/KaraBuddies';
 import { Input } from '@/Components/ui/Input';
 import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
@@ -24,22 +24,20 @@ export default function Register() {
     <main className="flex min-h-screen items-center justify-center bg-canvas px-4 py-8">
       <Head title="Daftar" />
 
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-[32px] border border-line bg-surface shadow-hard-lg md:grid-cols-12">
-        {/* Left Panel: Cartoon & Hello Animation */}
-        <div className="flex flex-col justify-between bg-gradient-to-br from-[#EEF0FF] via-[#F4F2FF] to-[#FFF9EB] p-6 md:col-span-6 md:p-8">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-[32px] border-2 border-[#18181B] bg-surface shadow-hard-lg md:grid-cols-12">
+        {/* Left Panel: Bright Lime Register Cartoon Scene */}
+        <div className="flex flex-col justify-between bg-lime p-6 text-[#22252C] md:col-span-6 md:p-8">
           <Link href="/" className="inline-block w-fit">
             <TaskaraLogo />
           </Link>
 
-          <div className="my-6">
-            <MoimoiSquad className="h-48 sm:h-56" />
-          </div>
+          <KaraRegisterScene className="min-h-[260px]" />
 
           <div className="space-y-1">
-            <p className="font-display text-xl font-bold text-[#18181B]">
+            <p className="font-display text-xl font-bold text-[#22252C]">
               Gratis selamanya, tanpa iklan.
             </p>
-            <p className="text-sm text-[#3F3F46]">
+            <p className="text-sm text-[#22252C]/80">
               Mulai catat tugas dalam hitungan detik dan atur harimu lebih tenang.
             </p>
           </div>
