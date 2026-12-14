@@ -1,4 +1,5 @@
 import { Head, Link, useForm } from '@inertiajs/react';
+import { ArrowLeft } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { KaraAuthScene } from '@/Components/illustrations/KaraBuddies';
 import { Input } from '@/Components/ui/Input';
@@ -49,6 +50,16 @@ export default function Login({ status, canResetPassword }: LoginProps) {
 
         {/* Right Panel: Manual Sign In Form */}
         <div className="flex flex-col justify-center p-6 md:col-span-6 md:p-10">
+          <div className="mb-4">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition-colors hover:text-ink"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Kembali ke beranda
+            </Link>
+          </div>
+
           <div className="mb-6">
             <h1 className="font-display text-2xl font-bold text-ink">
               Masuk ke Taskara
