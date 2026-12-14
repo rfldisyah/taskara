@@ -10,6 +10,8 @@ import {
   WifiOff,
   Zap,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { CloverBuddy, FloralDoodle } from '@/Components/illustrations/KaraBuddies';
 import { MiniPlayground } from '@/Components/landing/MiniPlayground';
 import { BentoCard } from '@/Components/ui/BentoCard';
 import { PillButton } from '@/Components/ui/PillButton';
@@ -25,21 +27,21 @@ const FEATURES = [
     title: 'Quick Capture Natural',
     description:
       'Ketik "review desain besok jam 3 !tinggi #kerja" dan tugas langsung terbentuk lengkap.',
-    surface: 'brand' as const,
+    surface: 'lime' as const,
     icon: Zap,
   },
   {
     title: 'Halaman Hari Ini',
     description:
       'Sapaan hangat, strip kalender mingguan, dan daftar terfokus agar kamu tahu harus mulai dari mana.',
-    surface: 'butter' as const,
+    surface: 'brand' as const,
     icon: CalendarCheck,
   },
   {
     title: 'Kanban & List Proyek',
     description:
       'Atur proyek dengan papan Kanban drag-and-drop atau tampilan daftar, lengkap dengan warna tema sendiri.',
-    surface: 'sage' as const,
+    surface: 'blush' as const,
     icon: Layers,
   },
   {
@@ -53,14 +55,14 @@ const FEATURES = [
     title: 'Mode Fokus',
     description:
       'Timer ring tenang 25 atau 50 menit untuk satu tugas pada satu waktu, tanpa gangguan.',
-    surface: 'peach' as const,
+    surface: 'butter' as const,
     icon: Timer,
   },
   {
     title: 'Streak & Rekap Ramah',
     description:
       'Rayakan progres harian dengan streak yang manusiawi — lengkap dengan 1 hari istirahat per minggu.',
-    surface: 'blush' as const,
+    surface: 'sage' as const,
     icon: Sparkles,
   },
 ];
@@ -81,6 +83,8 @@ const jsonLd = {
 };
 
 export default function Welcome({ auth }: WelcomeProps) {
+  const reduced = useReducedMotion();
+
   return (
     <div className="min-h-screen bg-canvas text-ink">
       <Head title="Taskara — Kerja tertata, hidup lebih ringan">
@@ -129,28 +133,33 @@ export default function Welcome({ auth }: WelcomeProps) {
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1200px] space-y-16 px-4 pb-20 pt-6 md:space-y-24 md:px-8 md:pt-12">
+      <main className="mx-auto max-w-[1200px] space-y-16 px-4 pb-20 pt-4 md:space-y-24 md:px-8 md:pt-10">
         {/* Hero */}
         <section className="grid items-center gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-butter px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-ink shadow-hard-sm">
+          <motion.div
+            className="lg:col-span-6"
+            initial={reduced ? undefined : { opacity: 0, y: 18 }}
+            animate={reduced ? undefined : { opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+          >
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-butter px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#18181B] shadow-soft">
               <Sparkles className="h-3.5 w-3.5" />
               Gratis Sepenuhnya • Tanpa Iklan
             </span>
 
-            <h1 className="mt-5 font-display text-4xl leading-[1.1] tracking-tight text-ink md:text-6xl">
-              <span className="font-light">Kerja tertata, </span>
+            <h1 className="mt-5 font-display text-4xl leading-[1.08] tracking-tight text-ink md:text-6xl">
+              <span className="font-medium">Kerja tertata, </span>
               <span className="relative inline-block font-extrabold">
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 -z-0 h-4 rounded-md bg-brand md:h-5"
+                  className="absolute inset-x-0 bottom-1 -z-0 h-4 rounded-full bg-lime md:h-5"
                 />
                 <span className="relative z-10">hidup lebih ringan.</span>
               </span>
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
-              Aplikasi manajemen tugas pribadi yang hangat, cepat, dan menyenangkan dipakai setiap hari. Catat tugas dalam 5 detik, tahu apa yang penting hari ini, dan tetap jalan tanpa internet.
+              Aplikasi manajemen tugas pribadi yang colorful, cepat, dan menyenangkan dipakai setiap hari. Catat tugas dalam 5 detik, tahu apa yang penting hari ini, dan tetap jalan tanpa internet.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -161,7 +170,7 @@ export default function Welcome({ auth }: WelcomeProps) {
               </Link>
               {!auth.user ? (
                 <Link href={route('demo.store')} method="post" as="button">
-                  <PillButton variant="secondary" size="lg">
+                  <PillButton variant="lime" size="lg">
                     Coba Demo Instan
                   </PillButton>
                 </Link>
@@ -173,70 +182,65 @@ export default function Welcome({ auth }: WelcomeProps) {
                 Lihat Playground
               </a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Hero Preview Mockup */}
-          <div className="lg:col-span-5">
-            <BentoCard surface="brand" elevation="hardLg" padding="md" className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-ink-soft">
+          {/* Vibrant Cobalt & Lime Hero Card (Image 1 inspired) */}
+          <motion.div
+            className="lg:col-span-6"
+            initial={reduced ? undefined : { opacity: 0, scale: 0.97 }}
+            animate={reduced ? undefined : { opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+          >
+            <div className="relative overflow-hidden rounded-[32px] bg-cobalt p-6 text-white shadow-hard-lg md:p-8">
+              <FloralDoodle className="absolute -right-6 -top-6 opacity-85" color="#94A3FF" />
+              <FloralDoodle className="absolute -left-8 bottom-16 opacity-90" color="#C5F16D" />
+
+              <div className="relative z-10 space-y-5">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur-sm">
                     Hari Ini
-                  </p>
-                  <p className="font-display text-xl font-bold text-ink">
-                    Halo, Refaldi!
-                  </p>
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-butter px-3 py-1 text-xs font-bold text-[#18181B]">
+                    <Flame className="h-3.5 w-3.5" />
+                    5 hari streak
+                  </span>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-butter px-3 py-1 text-xs font-bold text-ink">
-                  <Flame className="h-3.5 w-3.5" />
-                  5 hari streak
-                </span>
-              </div>
 
-              <div className="rounded-2xl border-2 border-ink bg-surface p-3">
-                <p className="text-xs font-medium text-ink-muted">Quick Capture</p>
-                <p className="mt-1 text-sm font-medium text-ink">
-                  review desain{' '}
-                  <span className="rounded-md bg-brand-tint px-1.5 py-0.5 text-xs font-semibold text-brand-ink">
-                    besok 15:00
-                  </span>{' '}
-                  <span className="rounded-md bg-peach px-1.5 py-0.5 text-xs font-semibold text-ink">
-                    !tinggi
-                  </span>{' '}
-                  <span className="rounded-md bg-sky px-1.5 py-0.5 text-xs font-semibold text-ink">
-                    #kerja
+                {/* Floating colorful pills like Image 1 */}
+                <div className="flex flex-wrap items-center gap-2.5 py-2">
+                  <span className="-rotate-3 rounded-full bg-butter px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
+                    target
                   </span>
-                </p>
-              </div>
+                  <span className="rotate-2 rounded-full bg-blush px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
+                    tugas
+                  </span>
+                  <span className="-rotate-2 rounded-full bg-sage px-5 py-2 font-display text-lg font-extrabold text-[#18181B] shadow-hard-sm">
+                    rencana
+                  </span>
+                </div>
 
-              <div className="space-y-2">
-                <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-surface px-3.5 py-2.5">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-sage-edge" />
-                  <span className="flex-1 text-sm font-medium text-ink-muted line-through">
-                    Susun jadwal sprint mingguan
-                  </span>
-                  <span className="rounded-full bg-sage px-2 py-0.5 text-[11px] font-semibold">
-                    Done
-                  </span>
-                </div>
-                <div className="flex items-center gap-3 rounded-2xl border-[1.5px] border-ink bg-surface px-3.5 py-2.5">
-                  <span className="h-5 w-5 shrink-0 rounded-full border-2 border-ink bg-butter/40" />
-                  <span className="flex-1 text-sm font-semibold text-ink">
-                    Finalisasi desain UI Taskara
-                  </span>
-                  <span className="rounded-full bg-butter px-2 py-0.5 text-[11px] font-semibold">
-                    14:00
-                  </span>
+                {/* Lime card inside Hero */}
+                <div className="flex items-center justify-between gap-4 rounded-3xl bg-lime p-4 text-[#18181B] shadow-hard-sm">
+                  <div className="space-y-2">
+                    <p className="font-display text-xl font-extrabold leading-tight">
+                      Tetap fokus pada tugasmu!
+                    </p>
+                    <div className="flex items-center gap-2 text-xs font-semibold">
+                      <CheckCircle2 className="h-4 w-4 text-[#18181B]" />
+                      <span>3 dari 4 tugas hari ini selesai</span>
+                    </div>
+                  </div>
+                  <CloverBuddy className="h-24 w-24 shrink-0" />
                 </div>
               </div>
-            </BentoCard>
-          </div>
+            </div>
+          </motion.div>
         </section>
 
         {/* Bento Feature Showcase */}
         <section aria-labelledby="fitur-heading" className="space-y-6">
           <div className="max-w-2xl">
-            <h2 id="fitur-heading" className="font-display text-2xl font-bold text-ink md:text-3xl">
+            <h2 id="fitur-heading" className="font-display text-2xl font-bold text-ink md:text-4xl">
               Sedikit fitur, tapi semuanya terasa pas.
             </h2>
             <p className="mt-2 text-sm text-ink-muted md:text-base">
@@ -245,28 +249,35 @@ export default function Welcome({ auth }: WelcomeProps) {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((feature) => {
+            {FEATURES.map((feature, idx) => {
               const Icon = feature.icon;
               return (
-                <BentoCard
+                <motion.div
                   key={feature.title}
-                  surface={feature.surface}
-                  elevation="hard"
-                  padding="md"
-                  className="flex flex-col justify-between gap-4"
+                  initial={reduced ? undefined : { opacity: 0, y: 14 }}
+                  whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.35, delay: idx * 0.05 }}
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-ink bg-surface">
-                    <Icon className="h-5 w-5 text-ink" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-ink">
-                      {feature.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                      {feature.description}
-                    </p>
-                  </div>
-                </BentoCard>
+                  <BentoCard
+                    surface={feature.surface}
+                    elevation="hard"
+                    padding="md"
+                    className="flex h-full flex-col justify-between gap-4 hover:-translate-y-1"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/90 text-[#18181B] shadow-soft">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-[#18181B]">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#18181B]/80">
+                        {feature.description}
+                      </p>
+                    </div>
+                  </BentoCard>
+                </motion.div>
               );
             })}
           </div>
@@ -291,7 +302,7 @@ export default function Welcome({ auth }: WelcomeProps) {
           <BentoCard surface="default" elevation="hardLg" padding="lg">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl space-y-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-ink bg-sage px-3 py-0.5 text-xs font-bold text-ink">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-sage px-3 py-1 text-xs font-bold text-[#18181B]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Komitmen Kami
                 </span>
@@ -316,7 +327,7 @@ export default function Welcome({ auth }: WelcomeProps) {
       </main>
 
       {/* Footer */}
-      <footer className="border-t-2 border-line bg-surface/60">
+      <footer className="border-t border-line bg-surface/60">
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-ink-muted sm:flex-row sm:items-center md:px-8">
           <div className="flex items-center gap-3">
             <TaskaraLogo compact />

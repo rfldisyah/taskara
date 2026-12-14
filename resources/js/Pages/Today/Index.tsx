@@ -1,6 +1,7 @@
 import { Head, router, usePage } from '@inertiajs/react';
 import { AlertCircle, CheckCircle2, Clock, RotateCcw, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { CloverBuddy, PeekBuddy } from '@/Components/illustrations/KaraBuddies';
 import { CalendarStrip } from '@/Components/tasks/CalendarStrip';
 import { ProgressRing } from '@/Components/tasks/ProgressRing';
 import { QuickAddTaskForm } from '@/Components/tasks/QuickAddTaskForm';
@@ -121,23 +122,38 @@ export default function TodayIndex({
       <Head title="Hari Ini" />
 
       <div className="mx-auto max-w-4xl space-y-6">
-        {/* Header */}
-        <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h1 className="font-display text-2xl font-bold text-ink md:text-3xl">
-              {getGreeting()}, {auth.user.name}!
-            </h1>
-            <p className="mt-1 text-sm text-ink-muted">
-              {selectedDate === todayDate
-                ? pendingCount > 0
-                  ? `Hari ini ada ${pendingCount} tugas yang menunggu.`
-                  : 'Semua tugas hari ini sudah beres!'
-                : `Menampilkan jadwal untuk ${selectedDate}.`}
-            </p>
-          </div>
+        {/* Vibrant Lime Hero Banner (Image 1 inspired) + Progress */}
+        <div className="grid gap-4 md:grid-cols-12">
+          <BentoCard
+            surface="lime"
+            elevation="hard"
+            padding="md"
+            className="flex items-center justify-between gap-4 md:col-span-8"
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-[#18181B]/70">
+                {selectedDate === todayDate ? 'Hari Ini' : selectedDate}
+              </p>
+              <h1 className="mt-1 font-display text-2xl font-extrabold text-[#18181B] md:text-3xl">
+                {getGreeting()}, {auth.user.name}!
+              </h1>
+              <p className="mt-1 text-sm font-medium text-[#18181B]/80">
+                {selectedDate === todayDate
+                  ? pendingCount > 0
+                    ? `Tetap fokus — ada ${pendingCount} tugas yang menunggu hari ini.`
+                    : 'Semua tugas hari ini sudah beres! Kerja bagus.'
+                  : `Menampilkan jadwal untuk ${selectedDate}.`}
+              </p>
+            </div>
+            {auth.user.kara_enabled ? (
+              <CloverBuddy className="hidden h-24 w-24 shrink-0 sm:block" />
+            ) : null}
+          </BentoCard>
 
-          <ProgressRing completed={completedCount} total={dayTasks.length} />
-        </header>
+          <div className="flex items-center justify-center md:col-span-4">
+            <ProgressRing completed={completedCount} total={dayTasks.length} />
+          </div>
+        </div>
 
         {/* Calendar Strip */}
         <CalendarStrip
@@ -203,14 +219,17 @@ export default function TodayIndex({
         ) : null}
 
         {/* Anytime Tasks */}
-        <section aria-labelledby="anytime-heading" className="space-y-3">
-          <h2
-            id="anytime-heading"
-            className="flex items-center gap-2 font-display text-lg font-bold text-ink"
-          >
-            <Sun className="h-4 w-4 text-butter-edge" />
-            Kapan saja
-          </h2>
+        <section aria-labelledby="anytime-heading" className="relative space-y-3">
+          <div className="flex items-end justify-between">
+            <h2
+              id="anytime-heading"
+              className="flex items-center gap-2 font-display text-lg font-bold text-ink"
+            >
+              <Sun className="h-4 w-4 text-butter-edge" />
+              Kapan saja
+            </h2>
+            {auth.user.kara_enabled ? <PeekBuddy className="-mb-3 mr-2" /> : null}
+          </div>
 
           {anytimeTasks.length > 0 ? (
             <div className="space-y-2">

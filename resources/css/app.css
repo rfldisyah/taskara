@@ -3,47 +3,50 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
-  /* Brand (default: periwinkle) */
-  --brand: #A5B4FC;
+  /* Brand (default: periwinkle / cobalt) */
+  --brand: #94A3FF;
   --brand-soft: #C7D2FE;
-  --brand-tint: #E0E7FF;
-  --brand-strong: #6366F1;
-  --brand-ink: #3730A3;
+  --brand-tint: #EEF0FF;
+  --brand-strong: #2541B2;
+  --brand-ink: #1E328A;
 
   /* Neutral */
-  --canvas: #F9F8F6;
-  --canvas-sunken: #F1EFEA;
+  --canvas: #F6F6F9;
+  --canvas-sunken: #ECECF2;
   --surface: #FFFFFF;
   --ink: #18181B;
   --ink-soft: #3F3F46;
   --ink-muted: #64748B;
-  --line: #E4E2DD;
+  --line: #E4E4EC;
 
-  /* Pastel */
+  /* Vibrant Pastel-Playful Palette (Image 1 & 3) */
+  --cobalt: #2541B2;
+  --lime: #C5F16D;
+  --lime-edge: #93C926;
   --butter: #FDE68A;
   --butter-edge: #EAB308;
-  --sage: #A7F3D0;
+  --sage: #B7F0CD;
   --sage-edge: #10B981;
   --peach: #FED7AA;
   --peach-edge: #F97316;
   --coral: #FDA4AF;
   --coral-edge: #F43F5E;
-  --blush: #FBCFE8;
+  --blush: #F7A8D8;
   --blush-edge: #EC4899;
   --sky: #BAE6FD;
   --sky-edge: #0EA5E9;
 
   /* Shape */
   --radius-card: 24px;
-  --radius-task: 16px;
+  --radius-task: 18px;
   --radius-pill: 9999px;
-  --border-w: 2px;
+  --border-w: 1.5px;
 
-  /* Shadow keras */
-  --shadow-hard-sm: 2px 2px 0 var(--ink);
-  --shadow-hard: 3px 3px 0 var(--ink);
-  --shadow-hard-lg: 5px 5px 0 var(--ink);
-  --shadow-soft: 0 6px 20px rgba(24, 24, 27, 0.08);
+  /* Soft-Bento Shadows */
+  --shadow-hard-sm: 0 4px 12px rgba(24, 24, 27, 0.06);
+  --shadow-hard: 0 8px 24px rgba(24, 24, 27, 0.07);
+  --shadow-hard-lg: 0 14px 36px rgba(37, 65, 178, 0.10);
+  --shadow-soft: 0 6px 20px rgba(24, 24, 27, 0.05);
 }
 
 /* Accent color overrides */
@@ -51,15 +54,15 @@
   --brand: #FDE68A;
   --brand-soft: #FEF3C7;
   --brand-tint: #FFFBEB;
-  --brand-strong: #EAB308;
+  --brand-strong: #D97706;
   --brand-ink: #854D0E;
 }
 
 [data-accent="sage"] {
-  --brand: #A7F3D0;
+  --brand: #B7F0CD;
   --brand-soft: #D1FAE5;
   --brand-tint: #ECFDF5;
-  --brand-strong: #10B981;
+  --brand-strong: #059669;
   --brand-ink: #065F46;
 }
 
@@ -67,7 +70,7 @@
   --brand: #FED7AA;
   --brand-soft: #FFEDD5;
   --brand-tint: #FFF7ED;
-  --brand-strong: #F97316;
+  --brand-strong: #EA580C;
   --brand-ink: #9A3412;
 }
 
@@ -75,7 +78,7 @@
   --brand: #BAE6FD;
   --brand-soft: #E0F2FE;
   --brand-tint: #F0F9FF;
-  --brand-strong: #0EA5E9;
+  --brand-strong: #0284C7;
   --brand-ink: #075985;
 }
 
@@ -86,17 +89,17 @@
   --brand-strong: #818CF8;
   --brand-ink: #C7D2FE;
 
-  --canvas: #151513;
-  --canvas-sunken: #1D1D1A;
-  --surface: #232320;
-  --ink: #F5F3EE;
-  --ink-soft: #D4D2CB;
-  --ink-muted: #A1A09A;
-  --line: #3A3935;
+  --canvas: #131318;
+  --canvas-sunken: #1C1C24;
+  --surface: #22222B;
+  --ink: #F5F5F7;
+  --ink-soft: #D4D4DC;
+  --ink-muted: #9898A6;
+  --line: #32323E;
 
-  --shadow-hard-sm: 2px 2px 0 #000;
-  --shadow-hard: 3px 3px 0 #000;
-  --shadow-hard-lg: 5px 5px 0 #000;
+  --shadow-hard-sm: 0 4px 12px rgba(0, 0, 0, 0.28);
+  --shadow-hard: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-hard-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -113,27 +116,30 @@
   --color-ink-muted: var(--ink-muted);
   --color-line: var(--line);
 
+  --color-cobalt: #2541B2;
+  --color-lime: #C5F16D;
+  --color-lime-edge: #93C926;
   --color-butter: #FDE68A;
   --color-butter-edge: #EAB308;
-  --color-sage: #A7F3D0;
+  --color-sage: #B7F0CD;
   --color-sage-edge: #10B981;
   --color-peach: #FED7AA;
   --color-peach-edge: #F97316;
   --color-coral: #FDA4AF;
   --color-coral-edge: #F43F5E;
-  --color-blush: #FBCFE8;
+  --color-blush: #F7A8D8;
   --color-blush-edge: #EC4899;
   --color-sky: #BAE6FD;
   --color-sky-edge: #0EA5E9;
 
   --radius-card: 24px;
-  --radius-task: 16px;
-  --shadow-hard-sm: 2px 2px 0 var(--ink);
-  --shadow-hard: 3px 3px 0 var(--ink);
-  --shadow-hard-lg: 5px 5px 0 var(--ink);
-  --shadow-soft: 0 6px 20px rgba(24, 24, 27, 0.08);
+  --radius-task: 18px;
+  --shadow-hard-sm: var(--shadow-hard-sm);
+  --shadow-hard: var(--shadow-hard);
+  --shadow-hard-lg: var(--shadow-hard-lg);
+  --shadow-soft: var(--shadow-soft);
 
-  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-logo: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-logo: "Fredoka", "Outfit", system-ui, sans-serif;
 }

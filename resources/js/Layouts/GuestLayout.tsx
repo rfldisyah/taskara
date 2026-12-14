@@ -20,7 +20,7 @@ export default function GuestLayout({ children, title, subtitle }: GuestLayoutPr
 
       <BentoCard className="w-full max-w-md" surface="default" elevation="hardLg" padding="lg">
         {title ? (
-          <div className="mb-6">
+          <div className="mb-6 text-center">
             <h1 className="font-display text-2xl font-bold text-ink">{title}</h1>
             {subtitle ? (
               <p className="mt-1 text-sm text-ink-muted">{subtitle}</p>

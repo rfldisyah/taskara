@@ -300,10 +300,10 @@ export function MiniPlayground() {
   const activeTask = activeId ? tasks.find((t) => t.id === activeId) : undefined;
 
   return (
-    <div className="rounded-card border-2 border-ink bg-surface p-4 shadow-hard-lg md:p-6">
+    <div className="rounded-card border border-line bg-surface p-4 shadow-hard-lg md:p-6">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <span className="inline-block rounded-full border border-ink bg-butter px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+          <span className="inline-block rounded-full bg-butter px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
             Mini-Playground
           </span>
           <h3 className="mt-1.5 font-display text-lg font-bold text-ink">

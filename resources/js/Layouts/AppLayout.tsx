@@ -85,14 +85,14 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      {/* Desktop & Tablet Floating Icon-Rail (>= 768px) */}
+      {/* Desktop & Tablet Floating Cobalt Icon-Rail (>= 768px) */}
       <aside
         aria-label="Navigasi utama"
-        className="fixed left-4 top-4 bottom-4 z-30 hidden w-20 flex-col items-center justify-between rounded-3xl border-2 border-ink bg-surface py-5 shadow-hard md:flex"
+        className="fixed left-4 top-4 bottom-4 z-30 hidden w-20 flex-col items-center justify-between rounded-[28px] bg-cobalt py-5 text-white shadow-hard-lg md:flex"
       >
         <div className="flex flex-col items-center gap-4">
-          <Link href={route('dashboard')} aria-label="Taskara" className="px-1">
-            <TaskaraLogo compact />
+          <Link href={route('today.index')} aria-label="Taskara" className="px-1">
+            <TaskaraLogo compact className="text-white" />
           </Link>
 
           <button
@@ -100,9 +100,9 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
             onClick={openQuickCapture}
             title="Tugas Baru (Ctrl+K)"
             aria-label="Tugas Baru"
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-ink text-canvas shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl bg-lime text-[#18181B] shadow-hard-sm transition-transform hover:-translate-y-0.5 active:translate-y-0"
           >
-            <Plus className="h-5 w-5" />
+            <Plus className="h-5 w-5 stroke-[2.5]" />
           </button>
 
           <nav className="mt-2 flex flex-col items-center gap-2">
@@ -116,10 +116,10 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
                   title={item.label}
                   aria-label={item.label}
                   className={cn(
-                    'flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all',
+                    'flex h-11 w-11 items-center justify-center rounded-2xl transition-all',
                     isActive
-                      ? 'border-ink bg-brand text-ink shadow-hard-sm'
-                      : 'border-transparent text-ink-muted hover:bg-canvas-sunken hover:text-ink',
+                      ? 'bg-white text-cobalt shadow-hard-sm'
+                      : 'text-white/75 hover:bg-white/15 hover:text-white',
                   )}
                 >
                   <Icon className="h-5 w-5" />
@@ -132,17 +132,17 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
               title="Cari & Filter Tugas"
               aria-label="Cari Tugas"
               className={cn(
-                'flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all',
+                'flex h-11 w-11 items-center justify-center rounded-2xl transition-all',
                 currentUrl.startsWith('/tasks') || currentUrl.startsWith('/trash')
-                  ? 'border-ink bg-brand text-ink shadow-hard-sm'
-                  : 'border-transparent text-ink-muted hover:bg-canvas-sunken hover:text-ink',
+                  ? 'bg-white text-cobalt shadow-hard-sm'
+                  : 'text-white/75 hover:bg-white/15 hover:text-white',
               )}
             >
               <Search className="h-5 w-5" />
             </Link>
 
             {projects.length > 0 ? (
-              <div className="mt-1 flex flex-col items-center gap-1.5 border-t border-line pt-2.5">
+              <div className="mt-1 flex flex-col items-center gap-2 border-t border-white/20 pt-2.5">
                 {projects.slice(0, 5).map((proj) => (
                   <Link
                     key={proj.id}
@@ -150,9 +150,9 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
                     title={proj.name}
                     aria-label={`Proyek ${proj.name}`}
                     className={cn(
-                      'h-3.5 w-3.5 rounded-full border-[1.5px] border-ink transition-transform hover:scale-125',
+                      'h-3.5 w-3.5 rounded-full border border-white/80 transition-transform hover:scale-125',
                       themeStyle[proj.color_theme].dot,
-                      currentUrl.includes(proj.id) && 'ring-2 ring-ink ring-offset-1',
+                      currentUrl.includes(proj.id) && 'ring-2 ring-lime ring-offset-1 ring-offset-cobalt',
                     )}
                   />
                 ))}
@@ -167,10 +167,10 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
             title="Pengaturan"
             aria-label="Pengaturan"
             className={cn(
-              'flex h-11 w-11 items-center justify-center rounded-full border-2 transition-all',
+              'flex h-11 w-11 items-center justify-center rounded-2xl transition-all',
               currentUrl.startsWith('/profile')
-                ? 'border-ink bg-brand text-ink shadow-hard-sm'
-                : 'border-transparent text-ink-muted hover:bg-canvas-sunken hover:text-ink',
+                ? 'bg-white text-cobalt shadow-hard-sm'
+                : 'text-white/75 hover:bg-white/15 hover:text-white',
             )}
           >
             <Settings className="h-5 w-5" />
@@ -182,14 +182,14 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
             as="button"
             title="Keluar"
             aria-label="Keluar"
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border-2 border-transparent text-ink-muted transition-all hover:bg-coral/40 hover:text-ink"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-2xl text-white/75 transition-all hover:bg-coral/25 hover:text-white"
           >
             <LogOut className="h-5 w-5" />
           </Link>
 
           <div
             title={auth.user.name}
-            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-brand-soft text-xs font-bold text-ink"
+            className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/80 bg-lime text-xs font-bold text-[#18181B]"
           >
             {initials}
           </div>
@@ -303,7 +303,7 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
           type="button"
           onClick={openQuickCapture}
           aria-label="Tugas Baru"
-          className="-mt-6 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-ink bg-brand text-ink shadow-hard"
+          className="-mt-6 flex h-14 w-14 cursor-pointer items-center justify-center rounded-full border-2 border-[#18181B] bg-lime text-[#18181B] shadow-hard"
         >
           <Plus className="h-6 w-6" />
         </button>
