@@ -17,6 +17,7 @@ import { Modal } from '@/Components/ui/Modal';
 import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
 import { cn } from '@/lib/cn';
+import { themeStyle } from '@/lib/tokens';
 import type { PageProps } from '@/types';
 
 interface AppLayoutProps {
@@ -69,9 +70,11 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
   const navItems = [
     { label: 'Hari Ini', href: route('today.index'), icon: Sun, match: '/today' },
     { label: 'Inbox', href: route('inbox.index'), icon: Inbox, match: '/inbox' },
-    { label: 'Proyek', href: route('today.index'), icon: FolderKanban, match: '/projects' },
+    { label: 'Proyek', href: route('projects.index'), icon: FolderKanban, match: '/projects' },
     { label: 'Kalender', href: route('today.index'), icon: CalendarDays, match: '/calendar' },
   ];
+
+  const projects = auth.projects ?? [];
 
   const initials = auth.user.name
     .split(' ')
@@ -133,6 +136,24 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
             >
               <Search className="h-5 w-5" />
             </button>
+
+            {projects.length > 0 ? (
+              <div className="mt-1 flex flex-col items-center gap-1.5 border-t border-line pt-2.5">
+                {projects.slice(0, 5).map((proj) => (
+                  <Link
+                    key={proj.id}
+                    href={route('projects.show', proj.id)}
+                    title={proj.name}
+                    aria-label={`Proyek ${proj.name}`}
+                    className={cn(
+                      'h-3.5 w-3.5 rounded-full border-[1.5px] border-ink transition-transform hover:scale-125',
+                      themeStyle[proj.color_theme].dot,
+                      currentUrl.includes(proj.id) && 'ring-2 ring-ink ring-offset-1',
+                    )}
+                  />
+                ))}
+              </div>
+            ) : null}
           </nav>
         </div>
 
@@ -283,7 +304,7 @@ export default function AppLayout({ children, onQuickCapture }: AppLayoutProps) 
           <Plus className="h-6 w-6" />
         </button>
         <Link
-          href={route('today.index')}
+          href={route('projects.index')}
           aria-label="Proyek"
           className="flex h-11 w-11 items-center justify-center rounded-full text-canvas/80 hover:text-canvas"
         >

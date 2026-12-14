@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\ColumnController;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\InboxController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\TodayController;
 use Illuminate\Http\Request;
@@ -99,8 +101,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/tasks', [TaskController::class, 'store'])->name('tasks.store');
     Route::patch('/tasks/{task}', [TaskController::class, 'update'])->name('tasks.update');
     Route::post('/tasks/{task}/toggle', [TaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::post('/tasks/{task}/move', [TaskController::class, 'move'])->name('tasks.move');
     Route::delete('/tasks/{task}', [TaskController::class, 'destroy'])->name('tasks.destroy');
     Route::post('/tasks/{taskId}/restore', [TaskController::class, 'restore'])->name('tasks.restore');
+
+    Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
+    Route::post('/projects', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
+    Route::patch('/projects/{project}', [ProjectController::class, 'update'])->name('projects.update');
+    Route::delete('/projects/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
+
+    Route::post('/projects/{project}/columns', [ColumnController::class, 'store'])->name('columns.store');
+    Route::patch('/columns/{column}', [ColumnController::class, 'update'])->name('columns.update');
+    Route::delete('/columns/{column}', [ColumnController::class, 'destroy'])->name('columns.destroy');
 });
 
 require __DIR__.'/auth.php';

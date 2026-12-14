@@ -7,6 +7,23 @@ export interface ProjectSummary {
   color_theme: ProjectTheme;
 }
 
+export interface ProjectDetail extends ProjectSummary {
+  description: string | null;
+  archived_at: string | null;
+}
+
+export interface ProjectListItem extends ProjectDetail {
+  tasks_count: number;
+  completed_tasks_count: number;
+}
+
+export interface ColumnData {
+  id: string;
+  name: string;
+  position: string;
+  is_done_column: boolean;
+}
+
 export interface LabelSummary {
   id: string;
   name: string;

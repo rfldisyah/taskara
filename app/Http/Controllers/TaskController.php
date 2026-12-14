@@ -28,6 +28,7 @@ class TaskController extends Controller
             'description' => ['nullable', 'string', 'max:5000'],
             'priority' => ['nullable', 'string', Rule::in(['low', 'medium', 'high', 'urgent'])],
             'project_id' => ['nullable', 'uuid'],
+            'column_id' => ['nullable', 'uuid'],
             'project_name' => ['nullable', 'string', 'max:100'],
             'due_date' => ['nullable', 'date_format:Y-m-d'],
             'due_time' => ['nullable', 'date_format:H:i'],
@@ -45,11 +46,21 @@ class TaskController extends Controller
                 ->where('user_id', $user->id)
                 ->firstOrFail();
             $projectId = $project->id;
-            $columnId = Column::query()
-                ->where('project_id', $project->id)
-                ->where('is_done_column', false)
-                ->orderBy('position')
-                ->value('id');
+
+            if (! empty($validated['column_id'])) {
+                $columnId = Column::query()
+                    ->where('id', $validated['column_id'])
+                    ->where('project_id', $project->id)
+                    ->value('id');
+            }
+
+            if (! $columnId) {
+                $columnId = Column::query()
+                    ->where('project_id', $project->id)
+                    ->where('is_done_column', false)
+                    ->orderBy('position')
+                    ->value('id');
+            }
         } elseif (! empty($validated['project_name'])) {
             $projectName = trim($validated['project_name']);
             $project = Project::query()
@@ -225,6 +236,37 @@ class TaskController extends Controller
         $task->completed_at = $task->completed_at ? null : now();
         $task->save();
 
+        $request->user()->update(['last_active_at' => now()]);
+
+        return back();
+    }
+
+    public function move(Request $request, Task $task): RedirectResponse
+    {
+        Gate::authorize('update', $task);
+
+        $validated = $request->validate([
+            'column_id' => ['required', 'uuid'],
+            'position' => ['nullable', 'string', 'max:64'],
+        ]);
+
+        $column = Column::query()
+            ->where('id', $validated['column_id'])
+            ->where('project_id', $task->project_id)
+            ->firstOrFail();
+
+        $task->column_id = $column->id;
+        if (array_key_exists('position', $validated) && $validated['position'] !== null) {
+            $task->position = $validated['position'];
+        }
+
+        if ($column->is_done_column && $task->completed_at === null) {
+            $task->completed_at = now();
+        } elseif (! $column->is_done_column && $task->completed_at !== null) {
+            $task->completed_at = null;
+        }
+
+        $task->save();
         $request->user()->update(['last_active_at' => now()]);
 
         return back();
