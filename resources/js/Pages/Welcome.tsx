@@ -1,8 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import { motion, useReducedMotion } from 'motion/react';
-import { CloverBuddy, FloralDoodle } from '@/Components/illustrations/KaraBuddies';
+import { CloverBuddy } from '@/Components/illustrations/KaraBuddies';
 import { MiniPlayground } from '@/Components/landing/MiniPlayground';
-import { BentoCard } from '@/Components/ui/BentoCard';
 import { PillButton } from '@/Components/ui/PillButton';
 import { TaskaraLogo } from '@/Components/ui/TaskaraLogo';
 import type { PageProps } from '@/types';
@@ -25,16 +24,6 @@ const jsonLd = {
   description:
     'Aplikasi manajemen tugas pribadi yang hangat, cepat, mendukung quick capture bahasa Indonesia, dan gratis sepenuhnya.',
 };
-
-const FLOATING_PILLS = [
-  { label: 'Quick Capture', bg: 'bg-[#94A3FF]', rotate: '-rotate-6' },
-  { label: 'Kanban Drag & Drop', bg: 'bg-lime', rotate: 'rotate-3' },
-  { label: 'Hari Ini', bg: 'bg-blush', rotate: '-rotate-3' },
-  { label: 'Subtask', bg: 'bg-butter', rotate: 'rotate-6' },
-  { label: 'Inbox', bg: 'bg-sage', rotate: '-rotate-2' },
-  { label: 'Ekspor JSON & CSV', bg: 'bg-sky', rotate: 'rotate-2' },
-  { label: 'Demo Instan', bg: 'bg-peach', rotate: '-rotate-3' },
-];
 
 export default function Welcome({ auth }: WelcomeProps) {
   const reduced = useReducedMotion();
@@ -95,202 +84,232 @@ export default function Welcome({ auth }: WelcomeProps) {
           animate={reduced ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
         >
-          <h1 className="font-display text-4xl font-bold leading-[1.15] tracking-tight text-ink sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl font-bold leading-[1.18] tracking-tight text-ink sm:text-5xl md:text-6xl">
             <span className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <span>Atur</span>
-              <span
+              <motion.span
                 aria-hidden="true"
-                className="inline-flex h-11 items-center gap-2 rounded-2xl border-2 border-[#18181B] bg-[#94A3FF] px-3.5 shadow-hard-sm sm:h-14"
+                animate={reduced ? undefined : { y: [0, -3, 0] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex h-11 -rotate-2 items-center gap-2 rounded-full border-2 border-[#18181B] bg-[#94A3FF] px-4 shadow-hard-sm sm:h-14"
               >
-                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M19.1 4.9l-3.5 3.5M8.4 15.6l-3.5 3.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+                {/* Cute Kara mini face */}
+                <svg viewBox="0 0 36 28" className="h-7 w-9" fill="none">
+                  <path d="M7 11 Q11 6 15 11" stroke="#18181B" strokeWidth="2.8" strokeLinecap="round" />
+                  <path d="M21 11 Q25 6 29 11" stroke="#18181B" strokeWidth="2.8" strokeLinecap="round" />
+                  <circle cx="7" cy="17" r="2.5" fill="#F7A8D8" />
+                  <circle cx="29" cy="17" r="2.5" fill="#F7A8D8" />
+                  <path d="M13 18 Q18 24 23 18" stroke="#18181B" strokeWidth="2.8" strokeLinecap="round" />
                 </svg>
-                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
-                  <circle cx="8" cy="8" r="4" />
-                  <circle cx="16" cy="8" r="4" />
-                  <circle cx="8" cy="16" r="4" />
-                  <circle cx="16" cy="16" r="4" />
-                </svg>
-              </span>
+              </motion.span>
               <span>harimu,</span>
             </span>
             <br />
             <span className="mt-2 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
-              <span
+              <motion.span
                 aria-hidden="true"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border-2 border-[#18181B] bg-sage shadow-hard-sm sm:h-14 sm:w-14"
+                animate={reduced ? undefined : { rotate: [2, -2, 2] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="inline-flex h-11 w-12 items-center justify-center rounded-2xl border-2 border-[#18181B] bg-lime shadow-hard-sm sm:h-14 sm:w-14"
               >
-                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="currentColor">
-                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                {/* Crisp task checkmark */}
+                <svg viewBox="0 0 24 24" className="h-6 w-6 text-[#18181B]" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 13l4 4L19 7" />
                 </svg>
-              </span>
+              </motion.span>
               <span>kerja</span>
               <span
                 aria-hidden="true"
-                className="inline-flex h-11 w-16 items-center justify-center rounded-2xl border-2 border-[#18181B] bg-butter shadow-hard-sm sm:h-14 sm:w-20"
+                className="inline-flex h-11 w-16 -rotate-1 items-center rounded-full border-2 border-[#18181B] bg-blush p-1.5 shadow-hard-sm sm:h-14 sm:w-20"
               >
-                <span className="h-5 w-5 rounded-full border-4 border-[#18181B]" />
+                <motion.span
+                  animate={reduced ? undefined : { x: [0, 18, 0] }}
+                  transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="h-7 w-7 rounded-full border-2 border-[#18181B] bg-butter sm:h-9 sm:w-9"
+                />
               </span>
               <span>lebih ringan.</span>
             </span>
           </h1>
 
-          <p className="mx-auto mt-5 max-w-xl text-base text-ink-soft md:text-lg">
-            Catat tugas dengan bahasa natural Indonesia, fokus di halaman Hari Ini, dan kelola proyek dengan Kanban. Gratis tanpa iklan.
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-ink-soft md:text-lg">
+            Satu tempat tenang untuk mencatat tugas dalam hitungan detik, menata jadwal hari ini, dan menyelesaikan proyek tanpa rasa kewalahan.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link href={auth.user ? route('dashboard') : route('register')}>
-              <PillButton size="lg">
-                {auth.user ? 'Buka Aplikasi' : 'Mulai Gratis'}
-              </PillButton>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href={auth.user ? route('dashboard') : route('register')}
+              className="inline-flex h-12 -rotate-1 items-center justify-center rounded-full border-2 border-[#18181B] bg-cobalt px-7 font-display text-base font-bold text-white shadow-hard transition-all hover:rotate-0 hover:-translate-y-0.5"
+            >
+              {auth.user ? 'Buka Aplikasi' : 'Mulai Gratis'}
             </Link>
             {!auth.user ? (
-              <Link href={route('demo.store')} method="post" as="button">
-                <PillButton variant="lime" size="lg">
-                  Coba Demo Instan
-                </PillButton>
+              <Link
+                href={route('demo.store')}
+                method="post"
+                as="button"
+                className="inline-flex h-12 rotate-1 cursor-pointer items-center justify-center rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 border-[#18181B] bg-lime px-7 font-display text-base font-bold text-[#22252C] shadow-hard transition-all hover:rotate-0 hover:-translate-y-0.5"
+              >
+                Coba Demo Instan
               </Link>
             ) : null}
             <a
               href="#playground"
-              className="px-3 py-2 text-sm font-semibold text-ink-soft hover:text-ink hover:underline"
+              className="inline-flex h-11 -rotate-2 items-center justify-center rounded-2xl border-2 border-dashed border-[#18181B] bg-butter px-6 font-display text-sm font-bold text-[#22252C] shadow-hard-sm transition-all hover:rotate-0 hover:-translate-y-0.5"
             >
               Lihat Playground
             </a>
           </div>
         </motion.section>
 
-        {/* Asymmetric Bento Grid (Image 3 inspired, non-monotonous) */}
-        <section aria-labelledby="fitur-heading" className="space-y-4">
+        {/* Clean Product Mockup Showcase with Floating Mini-Cards (Image 2 inspired) */}
+        <section aria-labelledby="fitur-heading" className="relative mx-auto max-w-5xl py-4">
           <h2 id="fitur-heading" className="sr-only">
-            Fitur Utama Taskara
+            Pratinjau Aplikasi Taskara
           </h2>
 
-          {/* Row 1: 4 Colorful Cards with Varied Watermarks */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <BentoCard
-              surface="peach"
-              elevation="hard"
-              padding="md"
-              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
-            >
-              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#18181B]">
-                Quick Capture
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
-                  Ketik natural, langsung jadi tugas
-                </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
-                  &ldquo;review desain besok jam 3 !tinggi #kerja&rdquo;
-                </p>
-              </div>
-            </BentoCard>
+          {/* Decorative Circles */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-6 top-6 hidden h-28 w-28 rounded-full bg-butter/80 lg:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-4 bottom-10 hidden h-16 w-16 rounded-full bg-lime/80 lg:block"
+          />
 
-            <BentoCard
-              surface="cobalt"
-              elevation="hard"
-              padding="md"
-              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
-            >
-              <FloralDoodle className="absolute -bottom-6 -right-6 opacity-35" color="#C5F16D" />
-              <span className="w-fit rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">
-                Prinsip Kami
-              </span>
-              <div className="relative z-10">
-                <p className="font-display text-3xl font-bold text-lime">
+          {/* Main Dashboard Preview Frame */}
+          <div className="relative z-10 overflow-hidden rounded-[28px] border-2 border-[#18181B] bg-surface shadow-hard-lg">
+            {/* Mockup Window Bar */}
+            <div className="flex items-center justify-between border-b border-line bg-canvas px-5 py-3">
+              <TaskaraLogo compact />
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-butter px-2.5 py-0.5 text-[11px] font-bold text-[#22252C]">
                   100% Gratis
-                </p>
-                <p className="mt-1.5 text-xs font-medium text-white/85">
-                  Tanpa paket berbayar, tanpa iklan, datamu milikmu.
-                </p>
+                </span>
+                <span className="rounded-full bg-sage px-2.5 py-0.5 text-[11px] font-bold text-[#22252C]">
+                  Tanpa Iklan
+                </span>
               </div>
-            </BentoCard>
+            </div>
 
-            <BentoCard
-              surface="butter"
-              elevation="hard"
-              padding="md"
-              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
-            >
-              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#22252C]">
-                Hari Ini
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
-                  Tahu apa yang penting hari ini
-                </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
-                  Strip kalender mingguan, tugas terlambat, dan progres harian.
-                </p>
-              </div>
-            </BentoCard>
-
-            <BentoCard
-              surface="sage"
-              elevation="hard"
-              padding="md"
-              className="relative flex min-h-[210px] flex-col justify-between overflow-hidden"
-            >
-              <span className="w-fit rounded-full border border-[#18181B] bg-white/80 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#22252C]">
-                Kanban & List
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-bold leading-snug text-[#22252C]">
-                  Papan proyek berwarna
-                </h3>
-                <p className="mt-1.5 text-xs font-medium text-[#22252C]/75">
-                  Seret kartu antar kolom dengan mulus di desktop maupun mobile.
-                </p>
-              </div>
-            </BentoCard>
-          </div>
-
-          {/* Row 2: Asymmetric 5/7 Split (Image 3 bottom row) */}
-          <div className="grid gap-4 lg:grid-cols-12">
-            <BentoCard
-              surface="lime"
-              elevation="hard"
-              padding="lg"
-              className="flex items-center justify-between gap-4 lg:col-span-5"
-            >
-              <div className="space-y-2">
-                <h3 className="font-display text-2xl font-bold leading-tight text-[#22252C]">
-                  Hangat, cepat, dan nyaman dipakai setiap hari
-                </h3>
-                <p className="text-sm font-medium text-[#22252C]/80">
-                  Ekspor seluruh datamu ke JSON atau CSV kapan saja.
-                </p>
-              </div>
-              <CloverBuddy className="h-24 w-24 shrink-0" />
-            </BentoCard>
-
-            <div className="flex flex-col justify-between gap-5 rounded-card border-2 border-[#18181B] bg-[#22252C] p-6 text-white shadow-hard lg:col-span-7">
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="font-display text-xl font-semibold">
-                  Semua alat inti dalam satu tempat
-                </h3>
-                <Link href={route('register')} className="shrink-0">
-                  <PillButton variant="lime" size="sm">
-                    Coba Sekarang
-                  </PillButton>
-                </Link>
+            {/* Mockup App Body */}
+            <div className="grid bg-canvas md:grid-cols-12">
+              {/* Mini Left Sidebar */}
+              <div className="hidden border-r border-line bg-surface p-4 md:col-span-3 md:block">
+                <p className="font-display text-sm font-bold text-[#22252C]">Space</p>
+                <div className="mt-3 rounded-xl border border-line bg-canvas px-3 py-1.5 text-[11px] text-ink-muted">
+                  Quick Capture... ⌘K
+                </div>
+                <div className="mt-4 space-y-2 text-xs">
+                  <p className="font-bold text-[#22252C]">Proyek</p>
+                  <div className="flex items-center gap-2 font-medium text-ink-soft">
+                    <span className="h-2 w-2 rounded-full bg-[#94A3FF]" />
+                    <span>Kerja</span>
+                  </div>
+                  <div className="flex items-center gap-2 font-medium text-ink-soft">
+                    <span className="h-2 w-2 rounded-full bg-sage" />
+                    <span>Pribadi</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                {FLOATING_PILLS.map((pill) => (
-                  <span
-                    key={pill.label}
-                    className={`rounded-full px-4 py-1.5 font-display text-xs font-bold text-[#22252C] ${pill.bg} ${pill.rotate}`}
-                  >
-                    {pill.label}
-                  </span>
-                ))}
+              {/* Mini Main Content */}
+              <div className="space-y-4 p-5 md:col-span-9 md:p-6">
+                {/* Mini Lime Banner */}
+                <div className="flex items-center justify-between gap-4 rounded-2xl border-2 border-[#18181B] bg-lime p-4 shadow-hard-sm">
+                  <div className="space-y-1.5">
+                    <p className="text-[11px] font-semibold text-[#22252C]/75">
+                      Selamat datang kembali
+                    </p>
+                    <p className="font-display text-lg font-bold text-[#22252C] sm:text-xl">
+                      Pengelola tugas harianmu
+                    </p>
+                    <span className="inline-block rounded-full bg-[#22252C] px-3 py-1 text-[11px] font-bold text-white">
+                      + Tugas Baru
+                    </span>
+                  </div>
+                  <CloverBuddy className="h-20 w-20 shrink-0" />
+                </div>
+
+                {/* Mini 2-Col Bottom */}
+                <div className="grid gap-3 sm:grid-cols-12">
+                  <div className="grid grid-cols-2 gap-2.5 sm:col-span-5">
+                    <div className="-rotate-1 rounded-2xl border-2 border-[#18181B] bg-blush p-3 shadow-hard-sm">
+                      <p className="font-display text-xs font-bold text-[#22252C]">Kerja</p>
+                      <p className="mt-1 text-[10px] text-[#22252C]/75">4 tugas</p>
+                      <div className="mt-3 h-1.5 rounded-full bg-white/80">
+                        <div className="h-full w-3/4 rounded-full bg-[#22252C]" />
+                      </div>
+                    </div>
+                    <div className="rotate-1 rounded-2xl border-2 border-[#18181B] bg-butter p-3 shadow-hard-sm">
+                      <p className="font-display text-xs font-bold text-[#22252C]">Pribadi</p>
+                      <p className="mt-1 text-[10px] text-[#22252C]/75">3 tugas</p>
+                      <div className="mt-3 h-1.5 rounded-full bg-white/80">
+                        <div className="h-full w-1/2 rounded-full bg-[#22252C]" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 sm:col-span-7">
+                    <div className="flex items-center justify-between rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-[#22252C]">
+                      <span>Review desain halaman utama</span>
+                      <span className="rounded-full bg-peach px-2 py-0.5 text-[10px] font-bold">
+                        Tinggi
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-xl border border-sage-edge/30 bg-sage/60 px-3 py-2 text-xs font-semibold text-[#22252C]">
+                      <span className="line-through opacity-70">Susun jadwal sprint</span>
+                      <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold">
+                        Selesai
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* 3 Floating Neo Mini-Cards (Desktop) */}
+          <motion.div
+            animate={reduced ? undefined : { y: [0, -5, 0] }}
+            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -left-8 top-16 z-20 hidden w-52 -rotate-2 rounded-2xl border-2 border-[#18181B] bg-white p-3.5 shadow-hard lg:block"
+          >
+            <span className="rounded-full bg-peach px-2 py-0.5 text-[10px] font-bold text-[#22252C]">
+              Quick Capture
+            </span>
+            <p className="mt-1.5 text-xs font-semibold text-[#22252C]">
+              rapat besok 15:00 !tinggi #kerja
+            </p>
+          </motion.div>
+
+          <motion.div
+            animate={reduced ? undefined : { y: [0, 5, 0] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+            className="absolute -bottom-5 left-10 z-20 hidden w-48 rotate-1 rounded-2xl border-2 border-[#18181B] bg-[#EEF0FF] p-3.5 shadow-hard lg:block"
+          >
+            <p className="text-[11px] font-bold text-cobalt">Kanban & List</p>
+            <p className="mt-0.5 text-xs font-medium text-[#22252C]">
+              Seret tugas antar kolom dengan mulus
+            </p>
+          </motion.div>
+
+          <motion.div
+            animate={reduced ? undefined : { y: [0, -4, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+            className="absolute -right-6 top-24 z-20 hidden w-48 rotate-2 rounded-2xl border-2 border-[#18181B] bg-white p-3.5 shadow-hard lg:block"
+          >
+            <p className="text-[11px] font-bold text-[#22252C]">Ekspor Data</p>
+            <div className="mt-1.5 flex gap-1.5">
+              <span className="rounded-full border border-[#18181B] bg-lime px-2.5 py-0.5 text-[10px] font-bold">
+                JSON
+              </span>
+              <span className="rounded-full border border-[#18181B] bg-butter px-2.5 py-0.5 text-[10px] font-bold">
+                CSV
+              </span>
+            </div>
+          </motion.div>
         </section>
 
         {/* Mini-Playground */}
